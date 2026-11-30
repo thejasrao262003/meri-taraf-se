@@ -13,3 +13,4 @@ promo-video/public/demo/
 round1-answers.txt
 .vercel
 .env*
+!.env.example
