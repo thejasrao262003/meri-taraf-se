@@ -64,6 +64,18 @@ What happens, all generated live:
 
 Try it in the terminal, text only: `node scripts/sim-cli.js hi double_charge hesitant by_the_book negative`.
 
+## Demo version (for public hosting, e.g. Vercel)
+
+Set `DEMO_MODE=true` to publish a safe, key-free version:
+
+- no API keys are used, even if some are present: no Claude calls, no ElevenLabs, no microphone;
+- the page says clearly that it is the demo version, with a note to clone the repository and add `.env` variables to use the full app;
+- one recorded conversation per language (from the live app, written by Claude Sonnet): Kannada (hesitant customer, OTP-insisting agent, approved), Hindi (hesitant customer, agent who won't talk to an AI, approved; voiced by ElevenLabs) and English (confident customer, impatient agent, rejected, complaint sent). Other options are shown but locked.
+
+Without `DEMO_MODE`, the app works exactly as described above.
+
+**Deploy to Vercel:** import the repository, add the environment variable `DEMO_MODE=true` (and no keys), and deploy. `vercel.json` serves `public/` as static files and runs `server.js` as a function for `/api/*` (`api/index.js`). The recordings are in `public/demos/`; record new ones with `node scripts/sim-cli.js <lang> <scenario> <customer> <agent> <positive|negative> --out public/demos/<lang>.json`.
+
 ## The scripted demo
 
 `/classic.html` is the original scripted version (no LLM needed). It is also what the page shows when no brain is available.

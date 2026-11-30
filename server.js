@@ -15,6 +15,7 @@ import { llmEnabled } from "./lib/llm.js";
 import { ttsEnabled, synthesize } from "./lib/tts.js";
 import { provider, brainLabel } from "./lib/brain.js";
 import { turn, studioConfig } from "./lib/sim.js";
+import { demoMode } from "./lib/demo.js";
 import { LANGS, msg } from "./public/i18n.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -29,6 +30,9 @@ const TYPES = {
   ".svg": "image/svg+xml",
   ".json": "application/json",
   ".ico": "image/x-icon",
+  ".mp3": "audio/mpeg",
+  ".jpg": "image/jpeg",
+  ".png": "image/png",
 };
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -91,10 +95,13 @@ async function prepareComplaint(c, reason) {
 }
 
 const routes = [
-  ["GET", /^\/api\/config$/, async () => ({ llm: llmEnabled, tts: ttsEnabled ? "elevenlabs" : "browser", brain: { provider, label: brainLabel }, studio: studioConfig(), companies: publicCompanies(), languages: LANGS })],
+  ["GET", /^\/api\/config$/, async () => ({ demo: demoMode, llm: llmEnabled, tts: ttsEnabled ? "elevenlabs" : "browser", brain: { provider, label: demoMode ? "Demo recordings (no API keys)" : brainLabel }, studio: studioConfig(), companies: publicCompanies(), languages: LANGS })],
 
   // One turn of the live, LLM-driven conversation (see lib/sim.js).
-  ["POST", /^\/api\/sim\/turn$/, async (req) => turn(await readJson(req))],
+  ["POST", /^\/api\/sim\/turn$/, async (req) => {
+    if (demoMode) throw Object.assign(new Error("The live conversation is off in the demo version"), { status: 403 });
+    return turn(await readJson(req));
+  }],
 
   ["POST", /^\/api\/intake$/, async (req) => intake(await readJson(req))],
 
@@ -149,7 +156,8 @@ const routes = [
   }],
 ];
 
-const server = http.createServer(async (req, res) => {
+// The request handler, also used as a Vercel function (api/index.js).
+export async function handler(req, res) {
   try {
     const url = new URL(req.url, "http://localhost");
     if (url.pathname === "/api/tts" && req.method === "POST") {
@@ -171,10 +179,13 @@ const server = http.createServer(async (req, res) => {
     if (status === 500) console.error(err);
     return send(res, status, { error: err.message });
   }
-});
+}
 
-server.listen(PORT, HOST, () => {
+// Start a server only when run directly (node server.js), not when imported by Vercel.
+const runDirectly = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (runDirectly) http.createServer(handler).listen(PORT, HOST, () => {
   console.log(`Meri Taraf Se is running on http://localhost:${PORT}`);
+  if (demoMode) return console.log("DEMO_MODE is on: no API keys are used; the studio replays recorded demos.");
   console.log(llmEnabled ? "Claude is on for understanding speech." : "ANTHROPIC_API_KEY not set: using the built-in rules to understand speech.");
   console.log(provider === "none" ? "No LLM found (set ANTHROPIC_API_KEY or install Claude Code): the studio shows the scripted demo." : `Live demo brain: ${brainLabel}.`);
   console.log(ttsEnabled ? "ElevenLabs voices are on." : "ElevenLabs key not set: using the browser's own voices.");

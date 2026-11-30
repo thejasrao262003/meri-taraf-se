@@ -399,13 +399,137 @@ async function start() {
 
 function stop() {
   stopFlag = true;
+  if (playingAudio) {
+    playingAudio.a.pause();
+    playingAudio.resolve();
+  }
   phone.stopThinking();
   speech.cancelSpeech();
   phone.stopAll();
   hearWaiter?.("");
 }
 
-$("startBtn").addEventListener("click", start);
+
+// ---------- demo version (DEMO_MODE): replay recorded conversations, no API keys ----------
+
+const demos = {};
+let playingAudio = null;
+
+const pause = async (ms) => {
+  const until = Date.now() + ms;
+  while (Date.now() < until) {
+    if (stopFlag) throw new Stopped();
+    await new Promise((r) => setTimeout(r, Math.min(100, until - Date.now())));
+  }
+};
+
+function lockDemoPanel() {
+  // Only the language can change; the rest shows what the recording used, and is locked.
+  document.querySelectorAll("#settings button").forEach((b) => {
+    b.disabled = !b.closest("#lang");
+  });
+  $("customerPersona").hidden = false;
+  $("humanHint").hidden = true;
+}
+
+function applyDemo() {
+  const d = demos[cfg.lang];
+  if (!d) return;
+  Object.assign(cfg, d.config, { voices: d.voices === "recorded" ? "elevenlabs" : "browser" });
+  syncers.forEach((f) => f());
+  speech.setTtsMode("browser"); // recorded audio is played as files; nothing is generated
+  $("voiceChip").textContent = d.voices === "recorded" ? "Voices: ElevenLabs (recorded)" : "Voices: browser";
+  lockDemoPanel();
+}
+
+async function setupDemo() {
+  document.body.classList.add("demo");
+  $("demoBanner").hidden = false;
+  $("noBrain").hidden = true;
+  $("startBtn").textContent = "▶ Play the recorded demo";
+  $("empty").textContent = "Demo version: pick a language on the left, then press Play to replay a conversation recorded from the live app.";
+  document.querySelector('.summary a').hidden = true;
+  const voicesBtn = $("voices").querySelector('[data-v="elevenlabs"]');
+  voicesBtn.textContent = "ElevenLabs (recorded)";
+  await Promise.all(
+    Object.keys(LANGS).map(async (lang) => {
+      const res = await fetch(`demos/${lang}.json`);
+      if (res.ok) demos[lang] = await res.json();
+    }),
+  );
+  $("lang").addEventListener("click", () => setTimeout(applyDemo, 0));
+  applyDemo();
+}
+
+async function sayRecorded(line) {
+  if (TEST) return;
+  if (line.audio) {
+    await new Promise((resolve) => {
+      const a = new Audio(line.audio);
+      playingAudio = { a, resolve };
+      a.onended = a.onerror = resolve;
+      a.play().catch(resolve);
+    });
+    playingAudio = null;
+    return;
+  }
+  // No recorded audio: the browser speaks. Without a voice for this language, read the English.
+  const native = /[ऀ-ॿಀ-೿]/.test(line.text);
+  const code = native ? LANGS[cfg.lang].code : "en-IN";
+  if (native && !(await speech.findVoice(code)) && line.en) return say({ ...line, text: line.en, to: "Company" });
+  return say(line);
+}
+
+async function playDemo() {
+  if (running) return;
+  const d = demos[cfg.lang];
+  if (!d) return note("This demo could not be loaded.");
+  running = true;
+  stopFlag = false;
+  activeName = d.config.name;
+  company = "";
+  $("chat").innerHTML = "";
+  $("summary").hidden = true;
+  $("settings").disabled = true;
+  $("startBtn").hidden = true;
+  $("stopBtn").hidden = false;
+  document.body.dataset.running = "yes";
+  try {
+    for (const st of d.steps) {
+      if (stopFlag) throw new Stopped();
+      if (st.type === "phase") setPhase(st.name, st.info ?? undefined);
+      else if (st.type === "note") note(st.text);
+      else if (st.type === "sound") await (st.kind === "ring" ? phone.ring(1) : st.kind === "hold" ? phone.holdMusic(2) : phone.keypress("#"));
+      else if (st.type === "letter") letterCard(st.letter);
+      else if (st.type === "summary") showSummary(st.summary);
+      else if (st.type === "line") {
+        // Show the thinking bar for a moment, as in the live app (shortened for the replay).
+        thinking(st.think?.who ?? st.line.who);
+        await pause(TEST ? 20 : Math.min(Math.max(st.think?.ms ?? 900, 700), 2200));
+        thinking(null);
+        const li = bubble(st.line);
+        li.classList.add("speaking");
+        await sayRecorded(st.line);
+        li.classList.remove("speaking");
+      }
+    }
+    $("status").textContent = "Finished. Pick another language to see a different situation.";
+  } catch (err) {
+    thinking(null);
+    if (err instanceof Stopped) note("Stopped.");
+    else note(`Something went wrong: ${err.message}`);
+  } finally {
+    running = false;
+    setPhase(stopFlag ? "idle" : "done");
+    document.body.dataset.running = "no";
+    $("settings").disabled = false;
+    $("startBtn").hidden = false;
+    $("stopBtn").hidden = true;
+    lockDemoPanel();
+  }
+}
+
+$("startBtn").addEventListener("click", () => (server?.demo ? playDemo() : start()));
 $("stopBtn").addEventListener("click", stop);
 $("typeForm").addEventListener("submit", (e) => {
   e.preventDefault();
@@ -425,7 +549,9 @@ $("typeForm").addEventListener("submit", (e) => {
   $("brainChip").textContent = `Brain: ${server.brain.label}`;
   $("brainChip").classList.toggle("ok", server.brain.provider !== "none");
   buildPanel();
-  if (server.brain.provider === "none") {
+  if (server.demo) {
+    await setupDemo();
+  } else if (server.brain.provider === "none") {
     // No LLM: keep the working scripted demo in the phone, so the app is never empty.
     $("noBrain").hidden = false;
     $("settings").disabled = true;
@@ -438,7 +564,7 @@ $("typeForm").addEventListener("submit", (e) => {
 })();
 
 // For automated tests.
-window.__studio = { start, stop, cfg: () => cfg, set: (patch) => {
+window.__studio = { start, stop, playDemo, cfg: () => cfg, set: (patch) => {
   Object.assign(cfg, patch);
   syncers.forEach((f) => f());
   $("name").value = cfg.name ?? "";

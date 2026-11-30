@@ -126,6 +126,41 @@ button {
   border-color: var(--brand);
 }
 
+.demo-banner {
+  border: 2px solid var(--accent);
+  background: var(--surface);
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-size: 13px;
+}
+
+.demo-banner p {
+  margin: 0 0 6px;
+}
+
+.demo-banner p:last-child {
+  margin: 0;
+}
+
+.demo-banner a {
+  color: var(--brand);
+  font-weight: 600;
+}
+
+/* Demo version: the recorded demo's choices stay highlighted; everything else is dark and locked. */
+body.demo .seg button:disabled:not(.on),
+body.demo .cards button:disabled:not(.on) {
+  opacity: 0.28;
+  filter: grayscale(1);
+  cursor: not-allowed;
+}
+
+body.demo .seg button.on:disabled,
+body.demo .cards button.on:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
 .warn {
   margin: 0;
   padding: 10px 12px;

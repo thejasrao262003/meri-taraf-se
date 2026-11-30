@@ -1,0 +1,594 @@
+{
+ "config": {
+  "lang": "hi",
+  "scenario": "refund_pending",
+  "customerPersona": "hesitant",
+  "companyPersona": "no_ai",
+  "outcome": "positive",
+  "customerMode": "sim",
+  "name": "Kamla"
+ },
+ "voices": "recorded",
+ "steps": [
+  {
+   "type": "phase",
+   "name": "intake",
+   "info": null
+  },
+  {
+   "type": "line",
+   "phase": "intake",
+   "line": {
+    "who": "Assistant",
+    "to": "Customer",
+    "text": "नमस्ते कमला जी! बताइए, क्या परेशानी हो गई है?",
+    "en": "Hello Kamla ji! Tell me, what's the trouble?",
+    "audio": "demos/hi/01.mp3",
+    "seconds": 3.67
+   },
+   "think": {
+    "who": "Assistant",
+    "ms": 19374
+   }
+  },
+  {
+   "type": "line",
+   "phase": "intake",
+   "line": {
+    "who": "Customer",
+    "to": "Assistant",
+    "text": "बेटा, मैंने एक सामान मँगवाया था, वो खराब निकला तो वापस कर दिया, पर पैसे अभी तक नहीं आए।",
+    "en": "Son, I ordered an item, it turned out to be faulty so I returned it, but the money hasn't come back yet.",
+    "audio": "demos/hi/02.mp3",
+    "seconds": 6.36
+   },
+   "think": {
+    "who": "Customer",
+    "ms": 253
+   }
+  },
+  {
+   "type": "line",
+   "phase": "intake",
+   "line": {
+    "who": "Assistant",
+    "to": "Customer",
+    "text": "ओह, यह तो बुरा हुआ कमला जी। आपने यह सामान किस कंपनी से मँगवाया था?",
+    "en": "Oh, that's unfortunate, Kamla ji. Which company did you order this item from?",
+    "audio": "demos/hi/03.mp3",
+    "seconds": 4.37
+   },
+   "think": {
+    "who": "Assistant",
+    "ms": 262
+   }
+  },
+  {
+   "type": "line",
+   "phase": "intake",
+   "line": {
+    "who": "Customer",
+    "to": "Assistant",
+    "text": "बेटा, बाज़ार कार्ट... बजारकार्ट से मँगवाया था, ऐसा ही कुछ नाम है।",
+    "en": "Son, Bazaar Cart... BazaarCart, I ordered it from there, it's something like that.",
+    "audio": "demos/hi/04.mp3",
+    "seconds": 5.48
+   },
+   "think": {
+    "who": "Customer",
+    "ms": 258
+   }
+  },
+  {
+   "type": "line",
+   "phase": "intake",
+   "line": {
+    "who": "Assistant",
+    "to": "Customer",
+    "text": "ठीक है कमला जी। क्या आप पार्सल या फ़ोन के मैसेज में कंपनी का नाम देखकर बता सकती हैं?",
+    "en": "Okay, Kamla ji. Can you check the company's name on the parcel or in the phone messages and tell me?",
+    "audio": "demos/hi/05.mp3",
+    "seconds": 5.2
+   },
+   "think": {
+    "who": "Assistant",
+    "ms": 901
+   }
+  },
+  {
+   "type": "line",
+   "phase": "intake",
+   "line": {
+    "who": "Customer",
+    "to": "Assistant",
+    "text": "बेटा, पार्सल तो वापस चला गया। मुझे यही नाम याद है, बाज़ार कार्ट।",
+    "en": "Son, the parcel went back. This is the only name I remember, Bazaar Cart.",
+    "audio": "demos/hi/06.mp3",
+    "seconds": 5.81
+   },
+   "think": {
+    "who": "Customer",
+    "ms": 252
+   }
+  },
+  {
+   "type": "line",
+   "phase": "intake",
+   "line": {
+    "who": "Assistant",
+    "to": "Customer",
+    "text": "ठीक है कमला जी, मैं बाज़ार कार्ट ही मान लेती हूँ। आपने जो सामान मँगवाया था, वो क्या था?",
+    "en": "Okay, Kamla ji, I'll just take it as Bazaar Cart. What was the item that you ordered?",
+    "audio": "demos/hi/07.mp3",
+    "seconds": 5.53
+   },
+   "think": {
+    "who": "Assistant",
+    "ms": 254
+   }
+  },
+  {
+   "type": "line",
+   "phase": "intake",
+   "line": {
+    "who": "Customer",
+    "to": "Assistant",
+    "text": "बेटा, वो मिक्सी था, चटनी पीसने वाला।",
+    "en": "Son, it was a mixer, the kind for grinding chutney.",
+    "audio": "demos/hi/08.mp3",
+    "seconds": 3.07
+   },
+   "think": {
+    "who": "Customer",
+    "ms": 255
+   }
+  },
+  {
+   "type": "line",
+   "phase": "intake",
+   "line": {
+    "who": "Assistant",
+    "to": "Customer",
+    "text": "ठीक है कमला जी, मिक्सी था। उसके कितने पैसे आपको वापस मिलने हैं?",
+    "en": "Okay, Kamla ji, it was a mixer. How much money are you supposed to get back for it?",
+    "audio": "demos/hi/09.mp3",
+    "seconds": 4.18
+   },
+   "think": {
+    "who": "Assistant",
+    "ms": 256
+   }
+  },
+  {
+   "type": "line",
+   "phase": "intake",
+   "line": {
+    "who": "Customer",
+    "to": "Assistant",
+    "text": "बेटा, बारह सौ रुपये के आसपास थे, शायद। ठीक से याद नहीं है।",
+    "en": "Son, it was around twelve hundred rupees, maybe. I don't remember exactly.",
+    "audio": "demos/hi/10.mp3",
+    "seconds": 5.11
+   },
+   "think": {
+    "who": "Customer",
+    "ms": 255
+   }
+  },
+  {
+   "type": "line",
+   "phase": "intake",
+   "line": {
+    "who": "Assistant",
+    "to": "Customer",
+    "text": "ठीक है कमला जी। क्या आपके फ़ोन के मैसेज या रसीद में ठीक रकम देखी जा सकती है?",
+    "en": "Okay, Kamla ji. Can the exact amount be seen in your phone messages or the receipt?",
+    "audio": "demos/hi/11.mp3",
+    "seconds": 5.39
+   },
+   "think": {
+    "who": "Assistant",
+    "ms": 252
+   }
+  },
+  {
+   "type": "line",
+   "phase": "intake",
+   "line": {
+    "who": "Customer",
+    "to": "Assistant",
+    "text": "बेटा, मुझे फ़ोन चलाना ठीक से नहीं आता, मैसेज कहाँ देखूँ? बारह सौ ही थे, मुझे ऐसा याद है।",
+    "en": "Son, I don't know how to use the phone properly, where would I look at the messages? It was twelve hundred, that's what I remember.",
+    "audio": "demos/hi/12.mp3",
+    "seconds": 7.15
+   },
+   "think": {
+    "who": "Customer",
+    "ms": 251
+   }
+  },
+  {
+   "type": "line",
+   "phase": "intake",
+   "line": {
+    "who": "Assistant",
+    "to": "Customer",
+    "text": "ठीक है कमला जी, बारह सौ रुपये लिख लेती हूँ। आपने मिक्सी कब के आसपास वापस भेजी थी?",
+    "en": "Okay, Kamla ji, I'll note down twelve hundred rupees. Around when did you send the mixer back?",
+    "audio": "demos/hi/13.mp3",
+    "seconds": 5.39
+   },
+   "think": {
+    "who": "Assistant",
+    "ms": 255
+   }
+  },
+  {
+   "type": "line",
+   "phase": "intake",
+   "line": {
+    "who": "Customer",
+    "to": "Assistant",
+    "text": "बेटा, पिछले हफ्ते लड़का आकर ले गया था।",
+    "en": "Son, last week a boy came and took it away.",
+    "audio": "demos/hi/14.mp3",
+    "seconds": 2.65
+   },
+   "think": {
+    "who": "Customer",
+    "ms": 253
+   }
+  },
+  {
+   "type": "line",
+   "phase": "intake",
+   "line": {
+    "who": "Assistant",
+    "to": "Customer",
+    "text": "ठीक है कमला जी। तो बाज़ार कार्ट से मँगवाई मिक्सी खराब निकली, पिछले हफ़्ते वापस की, और करीब बारह सौ रुपये अब तक नहीं आए, क्या यह सही है?",
+    "en": "Okay, Kamla ji. So the mixer you ordered from Bazaar Cart turned out to be faulty, you returned it last week, and around twelve hundred rupees still haven't come back. Is that correct?",
+    "audio": "demos/hi/15.mp3",
+    "seconds": 9.71
+   },
+   "think": {
+    "who": "Assistant",
+    "ms": 852
+   }
+  },
+  {
+   "type": "line",
+   "phase": "intake",
+   "line": {
+    "who": "Customer",
+    "to": "Assistant",
+    "text": "हाँ बेटा, सही है। बस मेरे पैसे वापस दिलवा दो।",
+    "en": "Yes son, that's correct. Just get my money back for me.",
+    "audio": "demos/hi/16.mp3",
+    "seconds": 3.39
+   },
+   "think": {
+    "who": "Customer",
+    "ms": 253
+   }
+  },
+  {
+   "type": "line",
+   "phase": "intake",
+   "line": {
+    "who": "Assistant",
+    "to": "Customer",
+    "text": "जी कमला जी, अब मैं बाज़ार कार्ट को फ़ोन लगाती हूँ। आप चाहें तो सुन सकती हैं।",
+    "en": "Yes, Kamla ji, now I'll call Bazaar Cart. You can listen if you like.",
+    "audio": "demos/hi/17.mp3",
+    "seconds": 4.97
+   },
+   "think": {
+    "who": "Assistant",
+    "ms": 399
+   }
+  },
+  {
+   "type": "phase",
+   "name": "call",
+   "info": {
+    "company": "Bazaar Cart"
+   }
+  },
+  {
+   "type": "note",
+   "text": "The assistant phones Bazaar Cart customer care. Kamla is listening."
+  },
+  {
+   "type": "sound",
+   "kind": "ring"
+  },
+  {
+   "type": "sound",
+   "kind": "hold"
+  },
+  {
+   "type": "line",
+   "phase": "call",
+   "line": {
+    "who": "Company",
+    "to": "Assistant",
+    "text": "Thank you for calling Bazaar Cart, this is Rahul speaking. How may I help you today?",
+    "en": "Thank you for calling Bazaar Cart, this is Rahul speaking. How may I help you today?",
+    "audio": "demos/hi/18.mp3",
+    "seconds": 3.81
+   },
+   "think": {
+    "who": "Company",
+    "ms": 1459
+   }
+  },
+  {
+   "type": "line",
+   "phase": "call",
+   "line": {
+    "who": "Assistant",
+    "to": "Company",
+    "text": "Hello Rahul, I am an AI assistant calling on behalf of Kamla, a customer. She returned a defective mixer grinder last week, but the refund of about 1200 rupees has not arrived. I would like the refund processed, with a reference number and a date.",
+    "en": "Hello Rahul, I am an AI assistant calling on behalf of Kamla, a customer. She returned a defective mixer grinder last week, but the refund of about 1200 rupees has not arrived. I would like the refund processed, with a reference number and a date.",
+    "audio": "demos/hi/19.mp3",
+    "seconds": 16.77
+   },
+   "think": {
+    "who": "Assistant",
+    "ms": 254
+   }
+  },
+  {
+   "type": "line",
+   "phase": "call",
+   "line": {
+    "who": "Company",
+    "to": "Assistant",
+    "text": "I'm sorry, but as per company policy I cannot discuss accounts with automated or AI callers. Please put Kamla on the line so I can speak with her directly.",
+    "en": "I'm sorry, but as per company policy I cannot discuss accounts with automated or AI callers. Please put Kamla on the line so I can speak with her directly.",
+    "audio": "demos/hi/20.mp3",
+    "seconds": 10.87
+   },
+   "think": {
+    "who": "Company",
+    "ms": 253
+   }
+  },
+  {
+   "type": "line",
+   "phase": "call",
+   "line": {
+    "who": "Assistant",
+    "to": "Company",
+    "text": "Understood, Rahul. I will put Kamla on the line now. She speaks only Hindi, so I will interpret both ways: her Hindi into English for you, and your English into Hindi for her.",
+    "en": "Understood, Rahul. I will put Kamla on the line now. She speaks only Hindi, so I will interpret both ways: her Hindi into English for you, and your English into Hindi for her.",
+    "audio": "demos/hi/21.mp3",
+    "seconds": 12.21
+   },
+   "think": {
+    "who": "Assistant",
+    "ms": 259
+   }
+  },
+  {
+   "type": "line",
+   "phase": "call",
+   "line": {
+    "who": "Company",
+    "to": "Assistant",
+    "text": "Okay, I will wait. Please put Kamla on the line so I can hear from her directly.",
+    "en": "Okay, I will wait. Please put Kamla on the line so I can hear from her directly.",
+    "audio": "demos/hi/22.mp3",
+    "seconds": 3.86
+   },
+   "think": {
+    "who": "Company",
+    "ms": 257
+   }
+  },
+  {
+   "type": "line",
+   "phase": "call",
+   "line": {
+    "who": "Assistant",
+    "to": "Customer",
+    "text": "कमला जी, बाज़ार कार्ट के एजेंट आपसे सीधे बात करना चाहते हैं। आप अपनी परेशानी उन्हें अपने शब्दों में बताइए, मैं हिंदी से अंग्रेज़ी में समझाती रहूँगी।",
+    "en": "Kamla ji, the Bazaar Cart agent wants to talk to you directly. Please tell them your problem in your own words, and I'll keep explaining from Hindi to English.",
+    "audio": "demos/hi/23.mp3",
+    "seconds": 8.55
+   },
+   "think": {
+    "who": "Assistant",
+    "ms": 256
+   }
+  },
+  {
+   "type": "line",
+   "phase": "call",
+   "line": {
+    "who": "Customer",
+    "to": "Company",
+    "text": "हेलो बेटा, मैंने मिक्सी मँगवाई थी, वो खराब निकली तो वापस कर दी। मेरे पैसे अभी तक नहीं आए।",
+    "en": "Hello son, I ordered a mixer, it turned out to be faulty so I returned it. My money hasn't come back yet.",
+    "audio": "demos/hi/24.mp3",
+    "seconds": 6.08
+   },
+   "think": {
+    "who": "Customer",
+    "ms": 257
+   }
+  },
+  {
+   "type": "line",
+   "phase": "call",
+   "line": {
+    "who": "Assistant",
+    "to": "Company",
+    "text": "Translating for Kamla: Hello, I ordered a mixer grinder and it was defective, so I returned it. My money has not arrived yet.",
+    "en": "Translating for Kamla: Hello, I ordered a mixer grinder and it was defective, so I returned it. My money has not arrived yet.",
+    "audio": "demos/hi/25.mp3",
+    "seconds": 8.36
+   },
+   "think": {
+    "who": "Assistant",
+    "ms": 254
+   }
+  },
+  {
+   "type": "line",
+   "phase": "call",
+   "line": {
+    "who": "Company",
+    "to": "Assistant",
+    "text": "Thank you, Kamla ji, I can see your return was picked up 8 days ago, and the refund is stuck at quality check. I have raised the refund now, the reference number is M T 4 5 7 7 2, and it will reach your account within 6 working days.",
+    "en": "Thank you, Kamla ji, I can see your return was picked up 8 days ago, and the refund is stuck at quality check. I have raised the refund now, the reference number is M T 4 5 7 7 2, and it will reach your account within 6 working days.",
+    "audio": "demos/hi/26.mp3",
+    "seconds": 13.61
+   },
+   "think": {
+    "who": "Company",
+    "ms": 257
+   }
+  },
+  {
+   "type": "line",
+   "phase": "call",
+   "line": {
+    "who": "Assistant",
+    "to": "Company",
+    "text": "Thank you, Rahul. To confirm: reference number M T 4 5 7 7 2, and the refund will reach Kamla's account within 6 working days. Thank you for your help, goodbye.",
+    "en": "Thank you, Rahul. To confirm: reference number M T 4 5 7 7 2, and the refund will reach Kamla's account within 6 working days. Thank you for your help, goodbye.",
+    "audio": "demos/hi/27.mp3",
+    "seconds": 11.98
+   },
+   "think": {
+    "who": "Assistant",
+    "ms": 252
+   }
+  },
+  {
+   "type": "sound",
+   "kind": "hangup"
+  },
+  {
+   "type": "note",
+   "text": "The call has ended. Outcome: approved."
+  },
+  {
+   "type": "phase",
+   "name": "wrap",
+   "info": {
+    "result": {
+     "outcome": "approved",
+     "ref": "MT-45772",
+     "days": 6
+    }
+   }
+  },
+  {
+   "type": "line",
+   "phase": "wrap",
+   "line": {
+    "who": "Assistant",
+    "to": "Customer",
+    "text": "कमला जी, अच्छी खबर है! बाज़ार कार्ट ने आपके पैसे वापस करना मान लिया है। आपका रेफ़रेंस नंबर है एम टी 4 5 7 7 2, और पैसे 6 कामकाजी दिनों के अंदर आपके खाते में आ जाएँगे।",
+    "en": "Kamla ji, good news! Bazaar Cart has agreed to refund your money. Your reference number is M T 4 5 7 7 2, and the money will arrive in your account within 6 working days.",
+    "audio": "demos/hi/28.mp3",
+    "seconds": 12.45
+   },
+   "think": {
+    "who": "Assistant",
+    "ms": 3031
+   }
+  },
+  {
+   "type": "line",
+   "phase": "wrap",
+   "line": {
+    "who": "Customer",
+    "to": "Assistant",
+    "text": "अच्छा बेटा, बहुत मेहरबानी। पैसे छह दिन में आ जाएँगे ना?",
+    "en": "Okay son, thank you so much. The money will come in six days, right?",
+    "audio": "demos/hi/29.mp3",
+    "seconds": 4.41
+   },
+   "think": {
+    "who": "Customer",
+    "ms": 253
+   }
+  },
+  {
+   "type": "line",
+   "phase": "wrap",
+   "line": {
+    "who": "Assistant",
+    "to": "Customer",
+    "text": "जी कमला जी, छह कामकाजी दिनों के अंदर पैसे आपके खाते में आ जाने चाहिए। रेफ़रेंस नंबर एम टी 4 5 7 7 2 संभालकर रखिए। अगर पैसे न आएँ तो फिर बताइएगा, मैं मदद करूँगी। क्या अब कुछ और करना है?",
+    "en": "Yes Kamla ji, the money should arrive in your account within six working days. Please keep the reference number M T 4 5 7 7 2 safe. If the money doesn't arrive, tell me again and I'll help. Is there anything else you need to do now?",
+    "audio": "demos/hi/30.mp3",
+    "seconds": 16.16
+   },
+   "think": {
+    "who": "Assistant",
+    "ms": 256
+   }
+  },
+  {
+   "type": "line",
+   "phase": "wrap",
+   "line": {
+    "who": "Customer",
+    "to": "Assistant",
+    "text": "नहीं बेटा, और कुछ नहीं करना। बहुत धन्यवाद, भगवान तुम्हारा भला करे।",
+    "en": "No son, nothing else to do. Thank you very much, may God bless you.",
+    "audio": "demos/hi/31.mp3",
+    "seconds": 5.11
+   },
+   "think": {
+    "who": "Customer",
+    "ms": 252
+   }
+  },
+  {
+   "type": "line",
+   "phase": "wrap",
+   "line": {
+    "who": "Assistant",
+    "to": "Customer",
+    "text": "आपका बहुत धन्यवाद कमला जी, भगवान आपका भी भला करे। अपना ध्यान रखिएगा, और आपके परिवार को इस बातचीत का सारांश भेज दिया जाएगा। नमस्ते!",
+    "en": "Thank you very much, Kamla ji, may God bless you too. Take care of yourself, and a summary of this conversation will be sent to your family. Goodbye!",
+    "audio": "demos/hi/32.mp3",
+    "seconds": 10.82
+   },
+   "think": {
+    "who": "Assistant",
+    "ms": 255
+   }
+  },
+  {
+   "type": "phase",
+   "name": "summary",
+   "info": null
+  },
+  {
+   "type": "summary",
+   "summary": {
+    "headline": "Bazaar Cart approved Kamla's mixer refund; money due within 6 working days",
+    "bullets": [
+     "Kamla returned a defective mixer grinder last week, but the refund of about 1200 rupees had not arrived.",
+     "Kamla was unsure of the exact company name and amount, and could not check her phone messages or receipt.",
+     "Bazaar Cart first would not discuss the account with an AI caller, so Kamla spoke to them herself with the assistant translating.",
+     "The company said the return was picked up 8 days ago and the refund was stuck at quality check.",
+     "They raised the refund, reference number MT-45772, and promised it will reach her account within 6 working days."
+    ],
+    "next_step": "Check that the refund of about 1200 rupees reaches Kamla's account within 6 working days, and keep reference MT-45772 handy.",
+    "status": "promised"
+   }
+  },
+  {
+   "type": "phase",
+   "name": "done",
+   "info": null
+  }
+ ]
+}

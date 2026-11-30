@@ -1,0 +1,601 @@
+{
+ "config": {
+  "lang": "kn",
+  "scenario": "double_charge",
+  "customerPersona": "hesitant",
+  "companyPersona": "by_the_book",
+  "outcome": "positive",
+  "customerMode": "sim",
+  "name": "Saroja"
+ },
+ "case": {
+  "company": "Swara Telecom",
+  "issue": "Mobile recharge amount was deducted twice; customer wants a refund",
+  "amount": 499,
+  "when": "Yesterday",
+  "summary_en": "Saroja recharged her Swara Telecom mobile yesterday and Rs 499 was deducted twice; she wants the extra amount refunded."
+ },
+ "result": {
+  "outcome": "approved",
+  "ref": "MT-33390",
+  "days": 5,
+  "reason_en": null,
+  "complaint": null
+ },
+ "steps": [
+  {
+   "type": "phase",
+   "name": "intake",
+   "info": null
+  },
+  {
+   "type": "line",
+   "phase": "intake",
+   "line": {
+    "who": "Assistant",
+    "text": "ನಮಸ್ಕಾರ ಸರೋಜಮ್ಮ! ನಾನು ನಿಮ್ಮ ಪರವಾಗಿ ಕಸ್ಟಮರ್ ಕೇರ್‌ಗೆ ಕರೆ ಮಾಡುತ್ತೇನೆ. ಏನು ತೊಂದರೆ ಆಯ್ತು ಹೇಳಿ?",
+    "en": "Hello Saroja amma! I will call customer care on your behalf. Tell me, what went wrong?",
+    "to": "Customer"
+   },
+   "think": {
+    "who": "Assistant",
+    "ms": 3299
+   }
+  },
+  {
+   "type": "line",
+   "phase": "intake",
+   "line": {
+    "who": "Customer",
+    "text": "ಮೊಬೈಲ್ ರೀಚಾರ್ಜ್ ಮಾಡಿದ್ದೆ ಮಗ, ದುಡ್ಡು ಎರಡು ಸಲ ಕಟ್ ಆಗಿದೆ ಅನ್ಸುತ್ತೆ.",
+    "en": "I had recharged the mobile, son, it seems the money got cut twice.",
+    "to": "Assistant"
+   },
+   "think": {
+    "who": "Customer",
+    "ms": 2169
+   }
+  },
+  {
+   "type": "line",
+   "phase": "intake",
+   "line": {
+    "who": "Assistant",
+    "text": "ಅಯ್ಯೋ, ಅರ್ಥ ಆಯ್ತು ಅಮ್ಮ. ಯಾವ ಕಂಪನಿಯ ಮೊಬೈಲ್ ರೀಚಾರ್ಜ್ ಅದು, ಜಿಯೋ, ಏರ್‌ಟೆಲ್ ಅಥವಾ ಬೇರೆ ಯಾವುದಾದರೂ?",
+    "en": "Oh, I understand, ma'am. Which company's mobile recharge was it, Jio, Airtel or something else?",
+    "to": "Customer"
+   },
+   "think": {
+    "who": "Assistant",
+    "ms": 3529
+   }
+  },
+  {
+   "type": "line",
+   "phase": "intake",
+   "line": {
+    "who": "Customer",
+    "text": "ಸ್ವರ ಟೆಲಿಕಾಂ ಮಗ, ನನ್ನ ಮೊಬೈಲ್ ಅದೇ.",
+    "en": "It's Swara Telecom, son, that's my mobile.",
+    "to": "Assistant"
+   },
+   "think": {
+    "who": "Customer",
+    "ms": 2717
+   }
+  },
+  {
+   "type": "line",
+   "phase": "intake",
+   "line": {
+    "who": "Assistant",
+    "text": "ಸರಿ ಅಮ್ಮ, ಸ್ವರ ಟೆಲಿಕಾಂ. ರೀಚಾರ್ಜ್‌ಗೆ ಎಷ್ಟು ರೂಪಾಯಿ ಕಟ್ ಆಯ್ತು?",
+    "en": "Okay amma, Swara Telecom. How many rupees were deducted for the recharge?",
+    "to": "Customer"
+   },
+   "think": {
+    "who": "Assistant",
+    "ms": 3250
+   }
+  },
+  {
+   "type": "line",
+   "phase": "intake",
+   "line": {
+    "who": "Customer",
+    "text": "ಗೊತ್ತಿಲ್ಲ ಮಗ, ಸುಮಾರು ನಾನೂರೋ ಐನೂರೋ ಇರಬಹುದು, ಎರಡು ಸಲ ಕಟ್ ಆಗಿದೆ.",
+    "en": "I don't know, son, maybe around four hundred or five hundred, it was cut twice.",
+    "to": "Assistant"
+   },
+   "think": {
+    "who": "Customer",
+    "ms": 2800
+   }
+  },
+  {
+   "type": "line",
+   "phase": "intake",
+   "line": {
+    "who": "Assistant",
+    "text": "ಸರಿ ಅಮ್ಮ. ನಿಮ್ಮ ಫೋನಿನಲ್ಲಿ ಬ್ಯಾಂಕಿನ ಮೆಸೇಜ್ ಇದ್ದರೆ ನೋಡಿ ಹೇಳ್ತೀರಾ, ಎಷ್ಟು ರೂಪಾಯಿ ಕಟ್ ಆಗಿದೆ ಅಂತ?",
+    "en": "Okay, ma'am. If you have a bank message on your phone, could you check and tell me how many rupees were deducted?",
+    "to": "Customer"
+   },
+   "think": {
+    "who": "Assistant",
+    "ms": 3923
+   }
+  },
+  {
+   "type": "line",
+   "phase": "intake",
+   "line": {
+    "who": "Customer",
+    "text": "ಮೆಸೇಜ್ ಎಲ್ಲಿ ನೋಡೋದು ಮಗ, ನನಗೆ ಗೊತ್ತಾಗ್ತಿಲ್ಲ. ಸ್ವಲ್ಪ ನೋಡ್ತೀನಿ ಇರು.",
+    "en": "Where do I look for the message, son? I can't figure it out. Let me look a little, wait.",
+    "to": "Assistant"
+   },
+   "think": {
+    "who": "Customer",
+    "ms": 3560
+   }
+  },
+  {
+   "type": "line",
+   "phase": "intake",
+   "line": {
+    "who": "Assistant",
+    "text": "ಸರಿ ಅಮ್ಮ, ನಿಧಾನವಾಗಿ ನೋಡಿ, ಯಾವುದೇ ಅವಸರ ಇಲ್ಲ. ನೋಡಿ ಆದ ಮೇಲೆ ಹೇಳಿ.",
+    "en": "Okay amma, take your time and look slowly, there is no hurry. Tell me once you have looked.",
+    "to": "Customer"
+   },
+   "think": {
+    "who": "Assistant",
+    "ms": 3606
+   }
+  },
+  {
+   "type": "line",
+   "phase": "intake",
+   "line": {
+    "who": "Customer",
+    "text": "ಇಲ್ಲಿ ಏನೋ ಬಂದಿದೆ ಮಗ, ಆದರೆ ಸರಿಯಾಗಿ ಓದೋಕೆ ಆಗ್ತಿಲ್ಲ. ನಾನೂರ ತೊಂಬತ್ತೊಂಬತ್ತು ಅಂತ ಇದೆ ಅನ್ಸುತ್ತೆ.",
+    "en": "Something has come here, son, but I can't read it properly. It seems to say four hundred ninety-nine.",
+    "to": "Assistant"
+   },
+   "think": {
+    "who": "Customer",
+    "ms": 2570
+   }
+  },
+  {
+   "type": "line",
+   "phase": "intake",
+   "line": {
+    "who": "Assistant",
+    "text": "ಸರಿ ಅಮ್ಮ, ನಾನೂರ ತೊಂಬತ್ತೊಂಬತ್ತು ರೂಪಾಯಿ. ಈ ರೀಚಾರ್ಜ್ ಯಾವಾಗ ಮಾಡಿದ್ರಿ, ಯಾವ ದಿನ ಅಥವಾ ಎಷ್ಟು ದಿನದ ಹಿಂದೆ?",
+    "en": "Okay ma'am, four hundred ninety-nine rupees. When did you do this recharge, which day or how many days ago?",
+    "to": "Customer"
+   },
+   "think": {
+    "who": "Assistant",
+    "ms": 4810
+   }
+  },
+  {
+   "type": "line",
+   "phase": "intake",
+   "line": {
+    "who": "Customer",
+    "text": "ನಿನ್ನೆ ಮಾಡಿದ್ದೆ ಮಗ.",
+    "en": "I did it yesterday, son.",
+    "to": "Assistant"
+   },
+   "think": {
+    "who": "Customer",
+    "ms": 2103
+   }
+  },
+  {
+   "type": "line",
+   "phase": "intake",
+   "line": {
+    "who": "Assistant",
+    "text": "ಸರಿ ಅಮ್ಮ. ನಿನ್ನೆ ಸ್ವರ ಟೆಲಿಕಾಂ ಮೊಬೈಲ್ ರೀಚಾರ್ಜ್‌ಗೆ ನಾನೂರ ತೊಂಬತ್ತೊಂಬತ್ತು ರೂಪಾಯಿ ಎರಡು ಸಲ ಕಟ್ ಆಗಿದೆ, ಇದು ಸರಿನಾ?",
+    "en": "Okay, ma'am. Yesterday, 499 rupees was deducted twice for your Swara Telecom mobile recharge. Is this right?",
+    "to": "Customer"
+   },
+   "think": {
+    "who": "Assistant",
+    "ms": 5892
+   }
+  },
+  {
+   "type": "line",
+   "phase": "intake",
+   "line": {
+    "who": "Customer",
+    "text": "ಹೌದು ಮಗ, ಸರಿ. ನನ್ನ ದುಡ್ಡು ವಾಪಸ್ ಬೇಕು.",
+    "en": "Yes son, that's right. I want my money back.",
+    "to": "Assistant"
+   },
+   "think": {
+    "who": "Customer",
+    "ms": 2050
+   }
+  },
+  {
+   "type": "line",
+   "phase": "intake",
+   "line": {
+    "who": "Assistant",
+    "text": "ಸರಿ ಅಮ್ಮ, ಈಗಲೇ ಸ್ವರ ಟೆಲಿಕಾಂಗೆ ಕರೆ ಮಾಡಿ ನಿಮ್ಮ ದುಡ್ಡು ವಾಪಸ್ ಕೇಳ್ತೀನಿ. ನೀವು ಕೇಳಿಸಿಕೊಳ್ಳಬಹುದು.",
+    "en": "Okay amma, I will call Swara Telecom right now and ask for your money back. You can listen in.",
+    "to": "Customer"
+   },
+   "think": {
+    "who": "Assistant",
+    "ms": 4027
+   }
+  },
+  {
+   "type": "phase",
+   "name": "call",
+   "info": {
+    "company": "Swara Telecom"
+   }
+  },
+  {
+   "type": "note",
+   "text": "The assistant phones Swara Telecom customer care. Saroja is listening."
+  },
+  {
+   "type": "sound",
+   "kind": "ring"
+  },
+  {
+   "type": "sound",
+   "kind": "hold"
+  },
+  {
+   "type": "line",
+   "phase": "call",
+   "line": {
+    "who": "Company",
+    "text": "Thank you for calling Swara Telecom, this is Rahul. For security, an OTP has been sent to the registered mobile number; please ask the account holder to read it out to me personally.",
+    "en": "Thank you for calling Swara Telecom, this is Rahul. For security, an OTP has been sent to the registered mobile number; please ask the account holder to read it out to me personally.",
+    "to": "Assistant"
+   },
+   "think": {
+    "who": "Company",
+    "ms": 2345
+   }
+  },
+  {
+   "type": "line",
+   "phase": "call",
+   "line": {
+    "who": "Assistant",
+    "text": "Hello Rahul, I am an AI assistant calling on behalf of Saroja: her recharge yesterday was charged Rs 499 twice, and she wants the extra Rs 499 refunded. For the OTP, I will put Saroja on the line now so she can read it to you herself.",
+    "en": "Hello Rahul, I am an AI assistant calling on behalf of Saroja: her recharge yesterday was charged Rs 499 twice, and she wants the extra Rs 499 refunded. For the OTP, I will put Saroja on the line now so she can read it to you herself.",
+    "to": "Company"
+   },
+   "think": {
+    "who": "Assistant",
+    "ms": 5169
+   }
+  },
+  {
+   "type": "line",
+   "phase": "call",
+   "line": {
+    "who": "Company",
+    "text": "Thank you. Please put the account holder on the line, and ask her to read out the OTP sent to the registered mobile number personally.",
+    "en": "Thank you. Please put the account holder on the line, and ask her to read out the OTP sent to the registered mobile number personally.",
+    "to": "Assistant"
+   },
+   "think": {
+    "who": "Company",
+    "ms": 1770
+   }
+  },
+  {
+   "type": "line",
+   "phase": "call",
+   "line": {
+    "who": "Assistant",
+    "text": "ಅಮ್ಮ, ಕಸ್ಟಮರ್ ಕೇರ್‌ನವರಿಗೆ ಒಂದು ಕೋಡ್ ಬೇಕು. ನಿಮ್ಮ ಫೋನಿಗೆ ಬಂದಿರುವ ಓಟಿಪಿ ಸಂಖ್ಯೆಯನ್ನು ಅವರಿಗೆ ಒಂದೊಂದೇ ಅಂಕೆಯಾಗಿ ಜೋರಾಗಿ ಹೇಳಿ.",
+    "en": "Amma, customer care needs a code. Please read out the OTP number that came to your phone to them out loud, digit by digit.",
+    "to": "Customer"
+   },
+   "think": {
+    "who": "Assistant",
+    "ms": 2664
+   }
+  },
+  {
+   "type": "line",
+   "phase": "call",
+   "line": {
+    "who": "Customer",
+    "text": "ಓಟಿಪಿ ಅಂದ್ರೆ ಏನು ಮಗ, ನನಗೆ ಗೊತ್ತಿಲ್ಲ. ನನ್ನ ಫೋನಲ್ಲಿ ಎಲ್ಲಿದೆ ಅಂತ ಕಾಣ್ತಿಲ್ಲ, ಭಯ ಆಗ್ತಿದೆ.",
+    "en": "What is OTP, son, I don't know. I can't see where it is on my phone, I'm feeling scared.",
+    "to": "Company"
+   },
+   "think": {
+    "who": "Customer",
+    "ms": 3519
+   }
+  },
+  {
+   "type": "line",
+   "phase": "call",
+   "line": {
+    "who": "Assistant",
+    "text": "Translating for Saroja: What is an OTP, son? I don't know. I can't see where it is on my phone, and I am scared.",
+    "en": "Translating for Saroja: What is an OTP, son? I don't know. I can't see where it is on my phone, and I am scared.",
+    "to": "Company"
+   },
+   "think": {
+    "who": "Assistant",
+    "ms": 3348
+   }
+  },
+  {
+   "type": "line",
+   "phase": "call",
+   "line": {
+    "who": "Company",
+    "text": "No problem, madam. An OTP is a 4-digit code in a text message from Swara Telecom on your registered mobile; please check your messages and read the 4 digits to me.",
+    "en": "No problem, madam. An OTP is a 4-digit code in a text message from Swara Telecom on your registered mobile; please check your messages and read the 4 digits to me.",
+    "to": "Assistant"
+   },
+   "think": {
+    "who": "Company",
+    "ms": 1867
+   }
+  },
+  {
+   "type": "line",
+   "phase": "call",
+   "line": {
+    "who": "Assistant",
+    "text": "ಹೆದರಬೇಡಿ ಅಮ್ಮ. ನಿಮ್ಮ ಫೋನಿನ ಮೆಸೇಜ್‌ನಲ್ಲಿ ಸ್ವರ ಟೆಲಿಕಾಂನಿಂದ ಬಂದ ನಾಲ್ಕು ಅಂಕೆಯ ಸಂಖ್ಯೆ ಇದೆಯಾ ನೋಡಿ, ಅದನ್ನು ಅವರಿಗೆ ಒಂದೊಂದೇ ಅಂಕೆಯಾಗಿ ಜೋರಾಗಿ ಹೇಳಿ.",
+    "en": "Don't be afraid, ma'am. Look in your phone messages for a four-digit number from Swara Telecom, and say it out loud to them digit by digit.",
+    "to": "Customer"
+   },
+   "think": {
+    "who": "Assistant",
+    "ms": 2965
+   }
+  },
+  {
+   "type": "line",
+   "phase": "call",
+   "line": {
+    "who": "Customer",
+    "text": "ಮೆಸೇಜ್ ಎಲ್ಲಿ ಅಂತ ನನಗೆ ಗೊತ್ತಾಗ್ತಿಲ್ಲ ಮಗ, ಏನೂ ಕಾಣ್ತಿಲ್ಲ. ನನ್ನ ದುಡ್ಡು ವಾಪಸ್ ಕೊಡ್ತೀರಾ?",
+    "en": "I don't know where the message is, son, I can't see anything. Will you give my money back?",
+    "to": "Company"
+   },
+   "think": {
+    "who": "Customer",
+    "ms": 3354
+   }
+  },
+  {
+   "type": "line",
+   "phase": "call",
+   "line": {
+    "who": "Assistant",
+    "text": "Translating for Saroja: I can't find the message anywhere, son, nothing is showing. Will you give me my money back?",
+    "en": "Translating for Saroja: I can't find the message anywhere, son, nothing is showing. Will you give me my money back?",
+    "to": "Company"
+   },
+   "think": {
+    "who": "Assistant",
+    "ms": 1758
+   }
+  },
+  {
+   "type": "line",
+   "phase": "call",
+   "line": {
+    "who": "Company",
+    "text": "I understand, madam. Since the OTP is not available, as an alternative verification, may I please have your year of birth?",
+    "en": "I understand, madam. Since the OTP is not available, as an alternative verification, may I please have your year of birth?",
+    "to": "Assistant"
+   },
+   "think": {
+    "who": "Company",
+    "ms": 2375
+   }
+  },
+  {
+   "type": "line",
+   "phase": "call",
+   "line": {
+    "who": "Assistant",
+    "text": "ಅಮ್ಮ, ಓಟಿಪಿ ಬೇಡ ಅಂತ ಹೇಳಿದ್ದಾರೆ. ಬದಲಿಗೆ ನೀವು ಹುಟ್ಟಿದ ವರ್ಷ ಯಾವುದು ಅಂತ ಕೇಳ್ತಿದ್ದಾರೆ, ಅವರಿಗೆ ಹೇಳಿ.",
+    "en": "Amma, they said the OTP is not needed. Instead they are asking which year you were born; please tell them.",
+    "to": "Customer"
+   },
+   "think": {
+    "who": "Assistant",
+    "ms": 3344
+   }
+  },
+  {
+   "type": "line",
+   "phase": "call",
+   "line": {
+    "who": "Customer",
+    "text": "ಸಾವಿರದ ಒಂಬೈನೂರ ಐವತ್ತಾರು ಮಗ.",
+    "en": "Nineteen fifty-six, son.",
+    "to": "Company"
+   },
+   "think": {
+    "who": "Customer",
+    "ms": 3014
+   }
+  },
+  {
+   "type": "line",
+   "phase": "call",
+   "line": {
+    "who": "Assistant",
+    "text": "Translating for Saroja: My year of birth is 1956.",
+    "en": "Translating for Saroja: My year of birth is 1956.",
+    "to": "Company"
+   },
+   "think": {
+    "who": "Assistant",
+    "ms": 1609
+   }
+  },
+  {
+   "type": "line",
+   "phase": "call",
+   "line": {
+    "who": "Company",
+    "text": "Thank you, madam, your verification is complete. I see two payments of Rs 499 yesterday, so the refund is raised; the reference number is M T 3 3 3 9 0, and it will reach your account within 5 working days.",
+    "en": "Thank you, madam, your verification is complete. I see two payments of Rs 499 yesterday, so the refund is raised; the reference number is M T 3 3 3 9 0, and it will reach your account within 5 working days.",
+    "to": "Assistant"
+   },
+   "think": {
+    "who": "Company",
+    "ms": 1428
+   }
+  },
+  {
+   "type": "line",
+   "phase": "call",
+   "line": {
+    "who": "Assistant",
+    "text": "Thank you, Rahul. To confirm: refund of Rs 499 under reference M T 3 3 3 9 0, arriving within 5 working days. Thank you for your help, goodbye.",
+    "en": "Thank you, Rahul. To confirm: refund of Rs 499 under reference M T 3 3 3 9 0, arriving within 5 working days. Thank you for your help, goodbye.",
+    "to": "Company"
+   },
+   "think": {
+    "who": "Assistant",
+    "ms": 2068
+   }
+  },
+  {
+   "type": "sound",
+   "kind": "hangup"
+  },
+  {
+   "type": "note",
+   "text": "The call has ended. Outcome: approved."
+  },
+  {
+   "type": "phase",
+   "name": "wrap",
+   "info": {
+    "result": {
+     "outcome": "approved",
+     "ref": "MT-33390",
+     "days": 5,
+     "reason_en": null,
+     "complaint": null
+    }
+   }
+  },
+  {
+   "type": "line",
+   "phase": "wrap",
+   "line": {
+    "who": "Assistant",
+    "text": "ಸರೋಜಮ್ಮ, ಒಳ್ಳೆಯ ಸುದ್ದಿ! ಸ್ವರ ಟೆಲಿಕಾಂನವರು ನಿಮ್ಮ ಹೆಚ್ಚುವರಿ ನಾನೂರ ತೊಂಬತ್ತೊಂಬತ್ತು ರೂಪಾಯಿ ವಾಪಸ್ ಕೊಡಲು ಒಪ್ಪಿದ್ದಾರೆ. ರೆಫರೆನ್ಸ್ ಸಂಖ್ಯೆ MT-33390, ಐದು ಕೆಲಸದ ದಿನಗಳ ಒಳಗೆ ನಿಮ್ಮ ಖಾತೆಗೆ ದುಡ್ಡು ಬರುತ್ತದೆ.",
+    "en": "Saroja ma'am, good news! Swara Telecom has agreed to return your extra Rs 499. The reference number is MT-33390, and the money will arrive in your account within five working days.",
+    "to": "Customer"
+   },
+   "think": {
+    "who": "Assistant",
+    "ms": 3086
+   }
+  },
+  {
+   "type": "line",
+   "phase": "wrap",
+   "line": {
+    "who": "Customer",
+    "text": "ಸರಿ ಮಗ, ತುಂಬಾ ಧನ್ಯವಾದ. ದುಡ್ಡು ಐದು ದಿನದಲ್ಲಿ ಬರುತ್ತೆ ಅಲ್ವಾ?",
+    "en": "Okay son, thank you very much. The money will come in five days, right?",
+    "to": "Assistant"
+   },
+   "think": {
+    "who": "Customer",
+    "ms": 1718
+   }
+  },
+  {
+   "type": "line",
+   "phase": "wrap",
+   "line": {
+    "who": "Assistant",
+    "text": "ಹೌದು ಅಮ್ಮ, ಐದು ಕೆಲಸದ ದಿನಗಳ ಒಳಗೆ ನಿಮ್ಮ ಖಾತೆಗೆ ದುಡ್ಡು ವಾಪಸ್ ಬರುತ್ತದೆ. ರೆಫರೆನ್ಸ್ ಸಂಖ್ಯೆ MT-33390, ಇನ್ನೇನಾದರೂ ಸಹಾಯ ಬೇಕಾ?",
+    "en": "Yes ma'am, the money will come back to your account within five working days. The reference number is MT-33390. Do you need any other help?",
+    "to": "Customer"
+   },
+   "think": {
+    "who": "Assistant",
+    "ms": 2618
+   }
+  },
+  {
+   "type": "line",
+   "phase": "wrap",
+   "line": {
+    "who": "Customer",
+    "text": "ಇಲ್ಲ ಮಗ, ಇನ್ನೇನೂ ಬೇಡ. ತುಂಬಾ ಧನ್ಯವಾದ ಮಗ.",
+    "en": "No, son, nothing else is needed. Thank you very much, son.",
+    "to": "Assistant"
+   },
+   "think": {
+    "who": "Customer",
+    "ms": 2401
+   }
+  },
+  {
+   "type": "line",
+   "phase": "wrap",
+   "line": {
+    "who": "Assistant",
+    "text": "ಸರಿ ಸರೋಜಮ್ಮ, ನಿಮಗೆ ಸಹಾಯ ಮಾಡಲು ಸಂತೋಷ ಆಯ್ತು. ನಿಮ್ಮ ಮನೆಯವರಿಗೆ ಒಂದು ಸಾರಾಂಶ ಹೋಗುತ್ತದೆ. ಆರೋಗ್ಯವಾಗಿರಿ, ನಮಸ್ಕಾರ!",
+    "en": "Alright Saroja amma, it was a pleasure to help you. Your family will get a summary. Stay well, goodbye!",
+    "to": "Customer"
+   },
+   "think": {
+    "who": "Assistant",
+    "ms": 2460
+   }
+  },
+  {
+   "type": "phase",
+   "name": "summary",
+   "info": null
+  },
+  {
+   "type": "summary",
+   "summary": {
+    "headline": "Swara Telecom agreed to refund Saroja's double Rs 499 recharge charge",
+    "bullets": [
+     "Saroja's Swara Telecom recharge yesterday was charged Rs 499 twice.",
+     "She could not remember the amount at first; the bank message showed Rs 499.",
+     "She did not know what an OTP was and could not find the message, so she was scared.",
+     "Swara Telecom accepted her year of birth (1956) instead and confirmed two payments of Rs 499.",
+     "Refund of Rs 499 approved, reference MT-33390, due within 5 working days."
+    ],
+    "next_step": "Check that Rs 499 reaches Saroja's account within 5 working days, and keep reference MT-33390 handy.",
+    "status": "promised"
+   }
+  },
+  {
+   "type": "phase",
+   "name": "done",
+   "info": null
+  }
+ ]
+}

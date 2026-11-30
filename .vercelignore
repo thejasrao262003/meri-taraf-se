@@ -1,0 +1,10 @@
+# Never upload secrets or local-only material to Vercel.
+.env
+.env.*
+!.env.example
+data
+demo-video
+promo-video
+node_modules
+.claude
+round1-answers.txt
