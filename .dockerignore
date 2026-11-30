@@ -1,0 +1,11 @@
+node_modules
+data
+.env
+.git
+test
+docs
+*.log
+*.txt
+demo-video
+promo-video
+.claude

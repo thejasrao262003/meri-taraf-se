@@ -1,0 +1,18 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      # Optional. Without it the app uses its built-in rules to understand speech.
+      # Optional. The live demo's brain (Claude Sonnet). Without it the scripted demo is shown.
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      # Optional. Without it the browser's own voices speak.
+      ELEVENLABS_API_KEY: ${ELEVENLABS_API_KEY:-${ELEVEN_LABS_API_KEY:-}}
+    volumes:
+      - cases:/app/data
+    restart: unless-stopped
+
+volumes:
+  cases:

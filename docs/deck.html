@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Meri Taraf Se - pitch deck</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: "Noto Sans", "Noto Sans Kannada", "Noto Sans Devanagari", -apple-system, "Helvetica Neue", Arial, sans-serif; color: #1d2420; }
+  .slide { width: 1280px; height: 720px; padding: 56px 72px; background: #fbf6ec; page-break-after: always; display: flex; flex-direction: column; gap: 18px; position: relative; overflow: hidden; }
+  .slide:last-child { page-break-after: auto; }
+  .slide.dark { background: #1f4d3a; color: #fbf6ec; }
+  .kicker { font-size: 18px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #9a6700; margin: 0; }
+  .dark .kicker { color: #f6c453; }
+  h1 { font-size: 64px; line-height: 1.05; margin: 0; }
+  h2 { font-size: 40px; line-height: 1.15; margin: 0; color: #1f4d3a; }
+  .dark h2 { color: #fbf6ec; }
+  p, li, td, th { font-size: 22px; line-height: 1.45; }
+  p { margin: 0; }
+  ul, ol { margin: 0; padding-left: 28px; display: flex; flex-direction: column; gap: 8px; }
+  .lead { font-size: 28px; line-height: 1.4; max-width: 1050px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
+  .card { background: #fff; border: 1px solid #e6ddcc; border-radius: 18px; padding: 20px 24px; }
+  .card h3 { margin: 0 0 6px; font-size: 22px; color: #1f4d3a; }
+  .card p, .card li { font-size: 19px; }
+  .big { font-size: 54px; font-weight: 700; color: #1f4d3a; line-height: 1; }
+  .small { font-size: 15px; color: #5b6660; }
+  .dark .small { color: #cfe3d8; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 12px; border-bottom: 1px solid #e6ddcc; font-size: 17px; line-height: 1.35; }
+  th { color: #1f4d3a; font-size: 16px; text-transform: uppercase; letter-spacing: .04em; }
+  .foot { position: absolute; bottom: 24px; left: 72px; right: 72px; display: flex; justify-content: space-between; font-size: 14px; color: #5b6660; }
+  .dark .foot { color: #cfe3d8; }
+  .quote { font-size: 30px; line-height: 1.4; border-left: 6px solid #f6c453; padding-left: 22px; }
+  .steps li { font-size: 21px; }
+</style>
+</head>
+<body>
+
+<section class="slide dark">
+  <p class="kicker">India Runs on Voice · Theme: Everyday access for all</p>
+  <h1>Meri Taraf Se<br/>(“on my behalf”)</h1>
+  <p class="lead">A voice assistant that phones customer care for older Indians who cannot get through a helpline on their own. They speak once, in their own language. It makes the call, waits on hold, argues the case, and tells them the result.</p>
+  <p class="lead">Languages in the prototype: Kannada, Hindi and English, including mixed speech.</p>
+  <div class="foot"><span>Meri Taraf Se · Round 2 prototype</span><span>1</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">The problem</p>
+  <h2>Customer care makes you press buttons before it lets you speak</h2>
+  <p class="quote">Saroja, 68, lives alone in Mysuru. Her phone company charged her ₹499 twice. To get it back she must press 1 for a language, key in her ten-digit number before the menu times out, wait on hold, and argue in Hindi or English, when she thinks in Kannada. She gives up and waits for her son in Pune to do it on his lunch break.</p>
+  <ul>
+    <li>Helplines are built for people who can tap fast, read English menus and type account numbers.</li>
+    <li>Not being able to reach a human is the top customer-service frustration of Indian consumers (Genesys, 2026).</li>
+    <li>Small amounts get written off because the effort is not worth it, and the family carries the work.</li>
+  </ul>
+  <div class="foot"><span>Saroja is an illustrative person, not a real user.</span><span>2</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">The solution</p>
+  <h2>One button. Say it once. The assistant does the rest.</h2>
+  <ol class="steps">
+    <li><b>Speak.</b> Saroja presses one button and says what went wrong in Kannada, the way she would tell her son.</li>
+    <li><b>Confirm.</b> It asks at most two short questions, reads the whole problem back, and waits for her yes.</li>
+    <li><b>Call.</b> It phones the company, works the keypad menu, waits on hold, says it is an AI calling on her behalf, and asks for the refund.</li>
+    <li><b>Hand over when needed.</b> If the company asks for an OTP or PIN, it refuses and connects her to speak for herself.</li>
+    <li><b>Report back.</b> It tells her, in Kannada, what was agreed, the reference number and the date.</li>
+    <li><b>Follow up.</b> If the date passes or the company refuses, it drafts a complaint to the grievance officer and sends it only after a yes.</li>
+    <li><b>Keep the family informed.</b> Her son sees every case, transcript and draft in a family view.</li>
+  </ol>
+  <div class="foot"><span>Meri Taraf Se</span><span>3</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">Why voice is the product, not a feature</p>
+  <h2>There are two conversations, and both are spoken</h2>
+  <div class="cols">
+    <div class="card"><h3>With the person</h3><p>Speaking is the one thing Saroja already does well. Typing, reading English menus and finding the right app are exactly what stop her. Every screen speaks; nothing has to be read or typed. Spoken commands work at any moment: stop, repeat, yes, no.</p></div>
+    <div class="card"><h3>With the helpline</h3><p>Helplines are phone calls. To do the job at all, the product must listen and speak on the call. A text or app version could not make the call, and Saroja could not use it anyway.</p></div>
+  </div>
+  <p>A phone call is also the way in that works on any phone: no app, no login, nothing to read. The prototype runs in the browser; the next version answers an ordinary phone number.</p>
+  <div class="foot"><span>Meri Taraf Se</span><span>4</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">What the prototype does today</p>
+  <h2>One complete flow, end to end, by voice</h2>
+  <table>
+    <tr><th>Simulated company</th><th>What happens on the call</th><th>What it shows</th></tr>
+    <tr><td>Nidhi Bank</td><td>Asks which branch holds the account; the assistant asks Saroja, then continues. Refund agreed with a reference number.</td><td>Handling a question only the customer can answer</td></tr>
+    <tr><td>Swara Telecom</td><td>Pushes back once, then asks for an OTP. The assistant refuses and connects Saroja. Refund agreed.</td><td>Never handling secrets; push-back</td></tr>
+    <tr><td>BazaarKart</td><td>Refuses to talk to an AI. Saroja chooses to be connected, the refund is refused, and a complaint is drafted and approved.</td><td>The main real-world risk, handled</td></tr>
+  </table>
+  <p>Also handled: silence (one retry, then it waits for the button), details not understood (says what it understood, asks only for the missing part, never guesses), a blocked microphone (Yes and No buttons still work), no voice installed for a language (speaks English, screen stays in the chosen language), and “stop” at any moment.</p>
+  <div class="foot"><span>Company names are fictional; helplines are simulated inside the app.</span><span>5</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">Who it is for, and how many</p>
+  <h2>Older Indians without someone at home to make the call</h2>
+  <div class="cols3">
+    <div class="card"><div class="big">149 M</div><p>Indians aged 60 and above in 2022, about 10.5% of the population (UNFPA, India Ageing Report 2023).</p></div>
+    <div class="card"><div class="big">1 in 5</div><p>older Indians live alone or only with a spouse (UNFPA, India Ageing Report 2023).</p></div>
+    <div class="card"><div class="big">~30 M</div><p>older people with nobody in the house to make the call for them. This is our estimate: 149 M × one fifth.</p></div>
+  </div>
+  <ul>
+    <li><b>Users:</b> older people who cannot manage keypad menus, chatbots or apps, starting with Kannada and Hindi speakers.</li>
+    <li><b>Payers:</b> their adult children, often in another city or abroad, who do this work today with their own time.</li>
+    <li><b>Next:</b> anyone shut out by English-first helplines, and people with visual or motor disabilities.</li>
+  </ul>
+  <div class="foot"><span>The elderly share of India's population is projected to double to over 20% by 2050 (UNFPA).</span><span>6</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">The size of the pain</p>
+  <h2>People already fight for these refunds, slowly</h2>
+  <div class="cols">
+    <div class="card"><div class="big">1.66 lakh</div><p>refund complaints handled by the government's National Consumer Helpline between April 2025 and July 2026, recovering over ₹105 crore. These are only the people who managed to complain.</p></div>
+    <div class="card"><div class="big">10.8 hours</div><p>lost a year by the average Indian consumer trying to resolve service issues (ServiceNow 2026 CX report, as cited by BenQ).</p></div>
+  </div>
+  <p><b>Business model (proposal, to be tested in the pilot):</b> a family subscription paid by the adult child, around ₹199 a month for unlimited cases for one parent; and, for large disputes such as insurance claims, a success fee on money recovered. People already pay human services to fight their grievances, which tells us there is willingness to pay.</p>
+  <div class="foot"><span>Pricing is our proposal, not yet validated.</span><span>7</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">What it depends on</p>
+  <h2>Every dependency has a fallback</h2>
+  <table>
+    <tr><th>Dependency</th><th>Used for</th><th>If it gets costly or stops working</th></tr>
+    <tr><td>Browser speech (Web Speech API)</td><td>Hearing and speaking Kannada, Hindi, English in the prototype. Free.</td><td>All speech goes through one module (speech.js), so it can be switched to an Indic provider such as Sarvam (₹30 per hour of speech-to-text, per its published pricing) or Bhashini. If the microphone fails, buttons and a text box still work.</td></tr>
+    <tr><td>Claude (Anthropic), optional</td><td>Understanding free, mixed-language speech.</td><td>The app runs without it: built-in rules for all three languages take over automatically on any error. Each case needs only a few short calls, so cost per case is small.</td></tr>
+    <tr><td>Telephony (next version), e.g. Exotel or Plivo</td><td>Real outbound calls and a phone number the elder can call.</td><td>Per-minute cost, mostly time on hold. Plan: request callbacks where offered, and keep calls short. A second provider can be added behind the same interface.</td></tr>
+    <tr><td>Companies' willingness to talk to an AI</td><td>The call itself.</td><td>The biggest risk. The assistant always says it is an AI; when refused, it connects the person to the human it has already reached, or files a written complaint instead.</td></tr>
+    <tr><td>Regulation (TRAI, DPDP Act)</td><td>Automated calls and personal data.</td><td>TRAI's 2026 rules require automated calls to be declared to the telecom provider; we will declare them. We never handle OTPs, PINs or passwords, and ask consent before each written action.</td></tr>
+  </table>
+  <div class="foot"><span>Meri Taraf Se</span><span>8</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">Launch plan</p>
+  <h2>Start with 50 families, then reach the children</h2>
+  <div class="cols">
+    <div>
+      <ol>
+        <li><b>Pilot (8 weeks):</b> 50 older users in Mysuru and Bengaluru, in Kannada and Hindi, recruited through senior citizens' associations, residents' welfare associations and our own families. Free. Real cases with a human checking each call.</li>
+        <li><b>Families:</b> reach adult children where they already talk about their parents: WhatsApp family and alumni groups, NRI community groups, and workplace employee networks. Sell the family subscription.</li>
+        <li><b>Partners:</b> senior-citizen desks at banks, senior living communities and elder-care services, who want fewer escalations from older customers.</li>
+        <li><b>Grow:</b> add Tamil, Telugu, Marathi and Bengali; add insurance claims and pension follow-ups.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>How we will know it works</h3>
+      <ul>
+        <li><b>Main signal:</b> share of cases resolved without a family member stepping in. Today close to zero for these users. Target: 60%.</li>
+        <li>At least 80% of users raise their first case by voice with no help.</li>
+        <li>Median time from first call to a confirmed fix under 7 days.</li>
+        <li>How often companies refuse to talk to the assistant, measured from day one.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Targets are our proposals for the pilot.</span><span>9</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">Trust, by design</p>
+  <h2>Safe to hand a parent's problem to</h2>
+  <div class="cols">
+    <ul>
+      <li>Always says it is an AI assistant calling on the person's behalf.</li>
+      <li>Never asks for, repeats or stores an OTP, PIN or password; a guard replaces any such reply with a hand-over.</li>
+      <li>Never guesses an amount, date or company; it asks.</li>
+    </ul>
+    <ul>
+      <li>Reads the whole problem back and acts only after a clear yes. Anything unclear counts as no.</li>
+      <li>Nothing is sent in writing without approval from the person or their family.</li>
+      <li>The family sees every step, transcript and draft.</li>
+    </ul>
+  </div>
+  <p><b>Round 3 plan:</b> real calls to a test helpline through a telephony provider, Indic speech models, an ordinary phone number for feature phones, and two more languages.</p>
+  <div class="foot"><span>Meri Taraf Se</span><span>10</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">Sources</p>
+  <h2>Where the numbers come from</h2>
+  <ul class="small" style="gap:10px">
+    <li class="small">UNFPA and IIPS, India Ageing Report 2023: 149 million people aged 60+ in 2022 (10.5%); about one fifth live alone or only with a spouse; share projected above 20% by 2050. Reported by Business Standard and Scroll, September 2023.</li>
+    <li class="small">Genesys consumer research, March to April 2026: inability to reach a human agent is the top frustration of Indian consumers.</li>
+    <li class="small">Department of Consumer Affairs, National Consumer Helpline: 1,66,189 refund grievances from April 2025 to July 2026, refunds above ₹105 crore. Reported by New Kerala, September 2026.</li>
+    <li class="small">ServiceNow 2026 CX report, cited by BenQ India: 10.8 hours a year lost resolving service issues.</li>
+    <li class="small">Sarvam AI API pricing page: speech-to-text at ₹30 per hour.</li>
+    <li class="small">TRAI, Telecom Commercial Communications Customer Preference (Third Amendment) Regulations, 2026: automated calls must be declared to the telecom provider. Reported by The Pioneer and others, September 2026.</li>
+    <li class="small">Reporting on Meta's Muse calling agent (Digital Trends, 2026): businesses hanging up on AI callers.</li>
+  </ul>
+  <div class="foot"><span>Our own estimates are marked as such on each slide.</span><span>11</span></div>
+</section>
+
+</body>
+</html>

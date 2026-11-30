@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1f4d3a" />
+    <title>Meri Taraf Se</title>
+    <meta name="description" content="A voice assistant that calls customer care for older Indians, in their own language." />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Kannada:wght@400;600&family=Noto+Sans:wght@400;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-mode="idle">
+    <main id="elder" class="elder">
+      <header class="topbar">
+        <span class="brand">Meri Taraf Se</span>
+        <button id="langBtn" class="langbtn" type="button">ಕನ್ನಡ · हिन्दी · English</button>
+      </header>
+
+      <section class="stage" aria-live="polite">
+        <p id="status" class="status"></p>
+        <p id="line" class="line"></p>
+        <p id="heard" class="heard"></p>
+        <p id="note" class="note"></p>
+      </section>
+
+      <section id="call" class="call" hidden>
+        <div class="callhead"><span class="pulse" aria-hidden="true"></span><span id="callTitle"></span></div>
+        <ol id="transcript" class="transcript"></ol>
+      </section>
+
+      <section class="controls">
+        <div id="choices" class="choices" hidden></div>
+        <button id="speakBtn" class="speak" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z" /></svg>
+          <span id="speakLabel">Speak</span>
+        </button>
+        <button id="stopBtn" class="stop" type="button" hidden>Stop</button>
+        <form id="typeForm" class="typeform" hidden>
+          <input id="typeInput" autocomplete="off" placeholder="Type what you would say" aria-label="Type what you would say" />
+          <button type="submit">Send</button>
+        </form>
+      </section>
+
+      <footer class="foot"><a id="familyLink" href="#family">Family view</a></footer>
+    </main>
+
+    <main id="family" class="family" hidden>
+      <header class="ftop">
+        <a href="#" class="back">← Back</a>
+        <div>
+          <h1>Family view</h1>
+          <p>What the assistant has done for your parent. Nothing is sent in writing without a yes.</p>
+        </div>
+      </header>
+      <div id="cases" class="cases"></div>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

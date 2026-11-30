@@ -1,0 +1,13 @@
+node_modules/
+data/
+.env
+.DS_Store
+*.log
+demo-video/
+promo-video/node_modules/
+promo-video/out/
+promo-video/public/demo/
+
+# Local only
+.claude/
+round1-answers.txt

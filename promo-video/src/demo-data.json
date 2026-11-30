@@ -1,0 +1,294 @@
+{
+ "durationMs": 143439,
+ "videoWidth": 860,
+ "videoHeight": 1864,
+ "captions": [
+  {
+   "speaker": "Assistant",
+   "role": "assistant",
+   "text": "Which language shall we speak? Kannada, Hindi, or English?",
+   "en": "Which language shall we speak? Kannada, Hindi, or English?",
+   "startMs": 800,
+   "endMs": 4470
+  },
+  {
+   "speaker": "Kamla",
+   "role": "elder",
+   "text": "हिंदी",
+   "en": "Hindi",
+   "startMs": 5170,
+   "endMs": 5773
+  },
+  {
+   "speaker": "Assistant",
+   "role": "assistant",
+   "text": "मैं आपको किस नाम से बुलाऊँ?",
+   "en": "What should I call you?",
+   "startMs": 6277,
+   "endMs": 7856
+  },
+  {
+   "speaker": "Kamla",
+   "role": "elder",
+   "text": "मेरा नाम कमला है",
+   "en": "My name is Kamla.",
+   "startMs": 8556,
+   "endMs": 9764
+  },
+  {
+   "speaker": "Assistant",
+   "role": "assistant",
+   "text": "धन्यवाद, कमला।",
+   "en": "Thank you, कमला.",
+   "startMs": 10271,
+   "endMs": 11526
+  },
+  {
+   "speaker": "Assistant",
+   "role": "assistant",
+   "text": "बताइए, क्या गड़बड़ हुई?",
+   "en": "Tell me what went wrong.",
+   "startMs": 12226,
+   "endMs": 14038
+  },
+  {
+   "speaker": "Kamla",
+   "role": "elder",
+   "text": "बाज़ारकार्ट का ऑर्डर लौटाया था, 1200 रुपये का रिफंड अभी तक नहीं आया",
+   "en": "I returned a BazaarKart order; the 1,200 rupee refund still hasn't come.",
+   "startMs": 14738,
+   "endMs": 20311
+  },
+  {
+   "speaker": "Assistant",
+   "role": "assistant",
+   "text": "यह कब हुआ? पता न हो तो कहिए, पता नहीं।",
+   "en": "When did this happen? You can say you are not sure.",
+   "startMs": 20839,
+   "endMs": 23208
+  },
+  {
+   "speaker": "Kamla",
+   "role": "elder",
+   "text": "पिछले हफ़्ते",
+   "en": "Last week.",
+   "startMs": 23908,
+   "endMs": 24837
+  },
+  {
+   "speaker": "Assistant",
+   "role": "assistant",
+   "text": "आप बाज़ारकार्ट से 1200 रुपये वापस मिलने का इंतज़ार कर रहे हैं। यह पिछले हफ़्ते हुआ। आप वह पैसा वापस चाहते हैं। क्या यह सही है?",
+   "en": "You are waiting for 1200 rupees back from BazaarKart. This happened last week. You want that money returned. Is that right?",
+   "startMs": 25348,
+   "endMs": 35008
+  },
+  {
+   "speaker": "Kamla",
+   "role": "elder",
+   "text": "हाँ",
+   "en": "Yes.",
+   "startMs": 35708,
+   "endMs": 36312
+  },
+  {
+   "speaker": "Assistant",
+   "role": "assistant",
+   "text": "मैं अभी बाज़ारकार्ट को फ़ोन करती हूँ। आप सुन सकते हैं।",
+   "en": "I will call BazaarKart now. You can listen.",
+   "startMs": 36822,
+   "endMs": 40770
+  },
+  {
+   "speaker": "BazaarKart helpline",
+   "role": "support",
+   "text": "BazaarKart. For English, press 1.",
+   "en": null,
+   "startMs": 43970,
+   "endMs": 45875
+  },
+  {
+   "speaker": "BazaarKart helpline",
+   "role": "support",
+   "text": "For refunds, press 2.",
+   "en": null,
+   "startMs": 46927,
+   "endMs": 48228
+  },
+  {
+   "speaker": "BazaarKart helpline",
+   "role": "support",
+   "text": "Please hold.",
+   "en": null,
+   "startMs": 49472,
+   "endMs": 50170
+  },
+  {
+   "speaker": "BazaarKart helpline",
+   "role": "support",
+   "text": "BazaarKart. Am I speaking with the customer, or an automated system?",
+   "en": null,
+   "startMs": 53570,
+   "endMs": 56589
+  },
+  {
+   "speaker": "Assistant",
+   "role": "assistant",
+   "text": "I am an AI assistant calling on behalf of the account holder. The account holder's refund of 1200 rupees last week has not arrived. When will it be paid?",
+   "en": null,
+   "startMs": 57289,
+   "endMs": 67274
+  },
+  {
+   "speaker": "BazaarKart helpline",
+   "role": "support",
+   "text": "Sorry, we do not discuss accounts with automated callers.",
+   "en": null,
+   "startMs": 67974,
+   "endMs": 70669
+  },
+  {
+   "speaker": "Assistant",
+   "role": "assistant",
+   "text": "कंपनी ने मुझसे बात नहीं की, क्योंकि मैं एक AI हूँ। क्या मैं आपको सीधे उनसे जोड़ूँ, बाद में फिर कोशिश करूँ, या शिकायत लिखूँ?",
+   "en": "The company would not talk to me because I am an AI. Shall I connect you to them, try again later, or write a complaint?",
+   "startMs": 71369,
+   "endMs": 79218
+  },
+  {
+   "speaker": "Kamla",
+   "role": "elder",
+   "text": "मुझे उनसे जोड़ दो",
+   "en": "Connect me to them.",
+   "startMs": 79918,
+   "endMs": 81032
+  },
+  {
+   "speaker": "Assistant",
+   "role": "assistant",
+   "text": "Connecting the account holder now.",
+   "en": null,
+   "startMs": 81544,
+   "endMs": 83588
+  },
+  {
+   "speaker": "BazaarKart helpline",
+   "role": "support",
+   "text": "Kiran here. How can I help?",
+   "en": null,
+   "startMs": 84485,
+   "endMs": 85786
+  },
+  {
+   "speaker": "Assistant",
+   "role": "assistant",
+   "text": "आप जुड़ गए हैं। उन्हें अपनी परेशानी बताइए।",
+   "en": "You are connected. Tell them your problem.",
+   "startMs": 86486,
+   "endMs": 89459
+  },
+  {
+   "speaker": "Kamla",
+   "role": "elder",
+   "text": "मैंने ऑर्डर वापस कर दिया था, मेरे पैसे लौटाइए",
+   "en": "I returned the order. Please give my money back.",
+   "startMs": 90159,
+   "endMs": 93177
+  },
+  {
+   "speaker": "BazaarKart helpline",
+   "role": "support",
+   "text": "Sorry, this order is past the 7-day return window. No refund.",
+   "en": null,
+   "startMs": 93699,
+   "endMs": 96904
+  },
+  {
+   "speaker": "Assistant",
+   "role": "assistant",
+   "text": "उन्होंने पैसे लौटाने से मना कर दिया। उनका कारण: ऑर्डर की 7 दिन की वापसी की समय सीमा निकल चुकी है। क्या मैं उनके शिकायत अधिकारी को शिकायत लिखूँ?",
+   "en": "They said no to the refund. Their reason: the order is past its 7-day return window. Shall I write a complaint to their grievance officer?",
+   "startMs": 97604,
+   "endMs": 107543
+  },
+  {
+   "speaker": "Kamla",
+   "role": "elder",
+   "text": "हाँ",
+   "en": "Yes.",
+   "startMs": 108243,
+   "endMs": 108847
+  },
+  {
+   "speaker": "Assistant",
+   "role": "assistant",
+   "text": "मैंने बाज़ारकार्ट के शिकायत अधिकारी के लिए 1200 रुपये के बारे में शिकायत लिखी है। क्या मैं इसे भेज दूँ?",
+   "en": "I have written a complaint to the BazaarKart grievance officer about the 1200 rupees. Shall I send it?",
+   "startMs": 109379,
+   "endMs": 115556
+  },
+  {
+   "speaker": "Kamla",
+   "role": "elder",
+   "text": "हाँ, भेज दो",
+   "en": "Yes, send it.",
+   "startMs": 116256,
+   "endMs": 117510
+  },
+  {
+   "speaker": "Assistant",
+   "role": "assistant",
+   "text": "भेज दी। जवाब आने पर मैं आपको बताऊँगी।",
+   "en": "Sent. I will tell you when they reply.",
+   "startMs": 118018,
+   "endMs": 120666
+  }
+ ],
+ "chapters": [
+  {
+   "atMs": 800,
+   "title": "Choose a language, by voice",
+   "body": "No menus, no typing. Kamla says “Hindi” and her name."
+  },
+  {
+   "atMs": 12226,
+   "title": "Say the problem once",
+   "body": "In her own words: a returned order, ₹1,200 refund never came."
+  },
+  {
+   "atMs": 25348,
+   "title": "It reads the case back",
+   "body": "Nothing happens until she says “yes”. It never guesses an amount or date."
+  },
+  {
+   "atMs": 41470,
+   "title": "It phones the company",
+   "body": "Works the keypad menu and waits on hold, so she doesn't have to."
+  },
+  {
+   "atMs": 53570,
+   "title": "Honest about being an AI",
+   "body": "It always says it is an AI calling on her behalf."
+  },
+  {
+   "atMs": 67974,
+   "title": "Company refuses the AI",
+   "body": "The biggest real-world risk. Kamla chooses: “connect me”, so she skips the queue."
+  },
+  {
+   "atMs": 93699,
+   "title": "Refund refused → complaint",
+   "body": "It explains why in Hindi and offers a written complaint to the grievance officer."
+  },
+  {
+   "atMs": 109379,
+   "title": "Sent only after her “yes”",
+   "body": "The letter is read out first. Unclear answers count as no."
+  },
+  {
+   "atMs": 123439,
+   "title": "Her family sees everything",
+   "body": "Timeline, call transcript and the complaint that was sent, from another city."
+  }
+ ]
+}

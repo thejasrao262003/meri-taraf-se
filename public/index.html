@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1f4d3a" />
+    <title>Meri Taraf Se · Live demo</title>
+    <meta name="description" content="A voice assistant that calls customer care for older Indians, in their own language." />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans+Kannada:wght@400;600&family=Noto+Sans:wght@400;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="studio.css" />
+  </head>
+  <body>
+    <div class="studio">
+      <aside class="panel" id="panel">
+        <header class="phead">
+          <img src="icon.svg" alt="" width="40" height="40" />
+          <div>
+            <h1>Meri Taraf Se</h1>
+            <p>A voice assistant that phones customer care for older Indians.</p>
+          </div>
+        </header>
+
+        <div class="chips">
+          <span class="chip" id="brainChip">Brain: checking…</span>
+          <span class="chip" id="voiceChip">Voices: browser</span>
+        </div>
+        <p class="warn" id="noBrain" hidden>
+          No LLM found. Set <code>ANTHROPIC_API_KEY</code> or install Claude Code to run the live demo. The phone shows the scripted demo
+          instead.
+        </p>
+
+        <fieldset id="settings">
+          <section>
+            <h2>1 · Language</h2>
+            <div class="seg" id="lang"></div>
+          </section>
+
+          <section>
+            <h2>2 · What went wrong</h2>
+            <div class="cards" id="scenario"></div>
+          </section>
+
+          <section>
+            <h2>3 · The customer</h2>
+            <div class="seg" id="customerMode">
+              <button type="button" data-v="sim">AI plays the customer</button>
+              <button type="button" data-v="human">I'll speak</button>
+            </div>
+            <div class="cards" id="customerPersona"></div>
+            <div class="hint" id="humanHint" hidden>
+              <label>Your name <input id="name" maxlength="30" autocomplete="off" /></label>
+              <p>Press Start, then talk to the assistant. For example:</p>
+              <blockquote id="hintLine"></blockquote>
+            </div>
+          </section>
+
+          <section>
+            <h2>4 · The company's agent</h2>
+            <div class="cards" id="companyPersona"></div>
+            <div class="seg" id="outcome">
+              <button type="button" data-v="positive">Approves the refund</button>
+              <button type="button" data-v="negative">Rejects it</button>
+            </div>
+          </section>
+
+          <section>
+            <h2>5 · Voices</h2>
+            <div class="seg" id="voices">
+              <button type="button" data-v="browser">Browser voices (free)</button>
+              <button type="button" data-v="elevenlabs">ElevenLabs (uses credits)</button>
+            </div>
+          </section>
+        </fieldset>
+
+        <div class="actions">
+          <button type="button" class="start" id="startBtn">▶ Start the conversation</button>
+          <button type="button" class="stopb" id="stopBtn" hidden>■ Stop</button>
+        </div>
+
+        <section class="summary" id="summary" hidden>
+          <h2>Summary for the family <small>(written by the LLM)</small></h2>
+          <h3 id="sumHead"></h3>
+          <ul id="sumBullets"></ul>
+          <p id="sumNext"></p>
+          <a href="classic.html#family" target="_blank" rel="noopener">Open the family view →</a>
+        </section>
+      </aside>
+
+      <main class="stage">
+        <div class="phone">
+          <div class="screen" id="screen">
+            <header class="bar">
+              <span class="app">Meri Taraf Se</span>
+              <span class="phase" id="phase">Ready</span>
+            </header>
+            <div class="callbar" id="callbar" hidden><span class="dot"></span><span id="callName"></span><span id="callTime">0:00</span></div>
+            <ol class="chat" id="chat" aria-live="polite">
+              <li class="empty" id="empty">Choose the settings on the left, then press Start. Everything you hear is generated live.</li>
+            </ol>
+            <div class="thinking" id="thinking" hidden>
+              <span id="thinkingText"></span>
+              <div class="track"><div class="fill"></div></div>
+            </div>
+            <footer class="dock">
+              <p class="status" id="status"></p>
+              <button type="button" class="mic" id="micBtn" disabled aria-label="Speak">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z" /></svg>
+              </button>
+              <form class="typeform" id="typeForm" hidden>
+                <input id="typeInput" autocomplete="off" placeholder="…or type what you would say" aria-label="Type what you would say" />
+                <button type="submit">Send</button>
+              </form>
+            </footer>
+          </div>
+          <iframe id="classic" title="Scripted demo" allow="microphone" hidden></iframe>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="studio.js"></script>
+  </body>
+</html>
