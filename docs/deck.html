@@ -35,6 +35,11 @@
   .dark .foot { color: #cfe3d8; }
   .quote { font-size: 30px; line-height: 1.4; border-left: 6px solid #f6c453; padding-left: 22px; }
   .steps li { font-size: 21px; }
+  .shot { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top left; border-radius: 14px; border: 1px solid #e3d9c6; display: block; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+  .item { display: flex; gap: 22px; align-items: flex-start; }
+  .item img { height: 440px; width: auto; border-radius: 14px; border: 1px solid #e3d9c6; flex: none; }
+  .item p { font-size: 18px; line-height: 1.45; margin: 0; }
   .dense td, .dense th { font-size: 15px; padding: 6px 10px; line-height: 1.3; }
 </style>
 </head>
@@ -103,6 +108,30 @@
 </section>
 
 <section class="slide">
+  <p class="kicker">See it working · 1 of 2</p>
+  <h2>Pick a situation, then watch a live conversation</h2>
+  <div class="shots">
+    <div class="item"><img src="screenshots/settings-panel.jpg" alt="Settings panel" />
+      <p><b>The settings.</b> Language, the problem, the customer (Claude plays one, or you speak yourself), the company's agent and whether they approve, and the voices.<br /><br />Here: Hindi, a refund not received, a hesitant customer with no English, and an agent who won't talk to an AI.</p></div>
+    <div class="item"><img src="screenshots/intake-phone.jpg" alt="The assistant gathering details in Hindi" />
+      <p><b>The assistant gathers the facts, in Hindi.</b> Kamla can't check her messages and isn't sure of the amount. The assistant asks one thing at a time and never guesses: "I'll note down twelve hundred rupees."<br /><br />While Claude is thinking, a bar says so in Hindi, with soft music.</p></div>
+  </div>
+  <div class="foot"><span>Screenshots from a live, unscripted run.</span><span>6</span></div>
+</section>
+
+<section class="slide">
+  <p class="kicker">See it working · 2 of 2</p>
+  <h2>It interprets on the call, then reports to the family</h2>
+  <div class="shots">
+    <div class="item"><img src="screenshots/translation-phone.jpg" alt="The assistant translating Kamla's Hindi for the agent" />
+      <p><b>The agent won't talk to an AI.</b> The assistant puts Kamla on the line and tells her it will translate.<br /><br />She speaks Hindi; the agent hears only the assistant's English: "Translating for Kamla: I ordered a mixer grinder and it was defective…"</p></div>
+    <div class="item"><img src="screenshots/summary-card.jpg" alt="Family summary written by the LLM" />
+      <p><b>The result, and a summary for her family.</b> The refund is approved with a reference number, and the assistant tells Kamla in Hindi.<br /><br />Claude writes the family summary, including that she spoke to the agent herself.</p></div>
+  </div>
+  <div class="foot"><span>Screenshots from a live, unscripted run.</span><span>7</span></div>
+</section>
+
+<section class="slide">
   <p class="kicker">Who it is for, and how many</p>
   <h2>Older Indians without someone at home to make the call</h2>
   <div class="cols3">
@@ -115,7 +144,7 @@
     <li><b>Payers:</b> their adult children, often in another city or abroad, who do this work today with their own time.</li>
     <li><b>Next:</b> anyone shut out by English-first helplines, and people with visual or motor disabilities.</li>
   </ul>
-  <div class="foot"><span>The elderly share of India's population is projected to double to over 20% by 2050 (UNFPA).</span><span>6</span></div>
+  <div class="foot"><span>The elderly share of India's population is projected to double to over 20% by 2050 (UNFPA).</span><span>8</span></div>
 </section>
 
 <section class="slide">
@@ -126,7 +155,7 @@
     <div class="card"><div class="big">10.8 hours</div><p>lost a year by the average Indian consumer trying to resolve service issues (ServiceNow 2026 CX report, as cited by BenQ).</p></div>
   </div>
   <p><b>Business model (proposal, to be tested in the pilot):</b> a family subscription paid by the adult child, around ₹199 a month for unlimited cases for one parent; and, for large disputes such as insurance claims, a success fee on money recovered. People already pay human services to fight their grievances, which tells us there is willingness to pay.</p>
-  <div class="foot"><span>Pricing is our proposal, not yet validated.</span><span>7</span></div>
+  <div class="foot"><span>Pricing is our proposal, not yet validated.</span><span>9</span></div>
 </section>
 
 <section class="slide">
@@ -141,7 +170,7 @@
     <tr><td>Companies' willingness to talk to an AI</td><td>The call itself.</td><td>The biggest risk. It always says it is an AI; when refused, it puts the person on the line and interprets, or files a written complaint.</td></tr>
     <tr><td>Regulation (TRAI, DPDP Act)</td><td>Automated calls and personal data.</td><td>TRAI's 2026 rules require automated calls to be declared to the telecom provider; we will. No OTPs or PINs are ever handled; consent before each written action.</td></tr>
   </table>
-  <div class="foot"><span>Meri Taraf Se</span><span>8</span></div>
+  <div class="foot"><span>Meri Taraf Se</span><span>10</span></div>
 </section>
 
 <section class="slide">
@@ -166,7 +195,7 @@
       </ul>
     </div>
   </div>
-  <div class="foot"><span>Targets are our proposals for the pilot.</span><span>9</span></div>
+  <div class="foot"><span>Targets are our proposals for the pilot.</span><span>11</span></div>
 </section>
 
 <section class="slide">
@@ -186,7 +215,7 @@
     </ul>
   </div>
   <p><b>Round 3 plan:</b> real phone calls to a test helpline through a telephony provider, Indic speech models, an ordinary phone number for feature phones, and two more languages.</p>
-  <div class="foot"><span>Meri Taraf Se</span><span>10</span></div>
+  <div class="foot"><span>Meri Taraf Se</span><span>12</span></div>
 </section>
 
 <section class="slide">
@@ -201,7 +230,7 @@
     <li class="small">TRAI, Telecom Commercial Communications Customer Preference (Third Amendment) Regulations, 2026: automated calls must be declared to the telecom provider. Reported by The Pioneer and others, September 2026.</li>
     <li class="small">Reporting on Meta's Muse calling agent (Digital Trends, 2026): businesses hanging up on AI callers.</li>
   </ul>
-  <div class="foot"><span>Our own estimates are marked as such on each slide.</span><span>11</span></div>
+  <div class="foot"><span>Our own estimates are marked as such on each slide.</span><span>13</span></div>
 </section>
 
 </body>
