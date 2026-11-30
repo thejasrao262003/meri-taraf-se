@@ -11,3 +11,5 @@ promo-video/public/demo/
 # Local only
 .claude/
 round1-answers.txt
+.vercel
+.env*
