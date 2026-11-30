@@ -35,6 +35,7 @@
   .dark .foot { color: #cfe3d8; }
   .quote { font-size: 30px; line-height: 1.4; border-left: 6px solid #f6c453; padding-left: 22px; }
   .steps li { font-size: 21px; }
+  .dense td, .dense th { font-size: 15px; padding: 6px 10px; line-height: 1.3; }
 </style>
 </head>
 <body>
@@ -67,6 +68,7 @@
     <li><b>Confirm.</b> It asks at most two short questions, reads the whole problem back, and waits for her yes.</li>
     <li><b>Call.</b> It phones the company, works the keypad menu, waits on hold, says it is an AI calling on her behalf, and asks for the refund.</li>
     <li><b>Hand over when needed.</b> If the company asks for an OTP or PIN, it refuses and connects her to speak for herself.</li>
+    <li><b>Interpret.</b> If the agent won't talk to an AI or doesn't speak her language, it puts her on the line and translates both ways, saying so out loud.</li>
     <li><b>Report back.</b> It tells her, in Kannada, what was agreed, the reference number and the date.</li>
     <li><b>Follow up.</b> If the date passes or the company refuses, it drafts a complaint to the grievance officer and sends it only after a yes.</li>
     <li><b>Keep the family informed.</b> Her son sees every case, transcript and draft in a family view.</li>
@@ -87,15 +89,17 @@
 
 <section class="slide">
   <p class="kicker">What the prototype does today</p>
-  <h2>One complete flow, end to end, by voice</h2>
+  <h2>A live demo: every line is generated and spoken as it happens</h2>
   <table>
-    <tr><th>Simulated company</th><th>What happens on the call</th><th>What it shows</th></tr>
-    <tr><td>Nidhi Bank</td><td>Asks which branch holds the account; the assistant asks Saroja, then continues. Refund agreed with a reference number.</td><td>Handling a question only the customer can answer</td></tr>
-    <tr><td>Swara Telecom</td><td>Pushes back once, then asks for an OTP. The assistant refuses and connects Saroja. Refund agreed.</td><td>Never handling secrets; push-back</td></tr>
-    <tr><td>BazaarKart</td><td>Refuses to talk to an AI. Saroja chooses to be connected, the refund is refused, and a complaint is drafted and approved.</td><td>The main real-world risk, handled</td></tr>
+    <tr><th>You choose</th><th>Options</th></tr>
+    <tr><td>Language</td><td>Kannada, Hindi or English</td></tr>
+    <tr><td>The problem</td><td>Charged twice · refund not received · unexpected charge · UPI payment failed but money taken</td></tr>
+    <tr><td>The customer</td><td>You speak yourself, or Claude plays an older customer: confident (can read out an OTP), hesitant with no English (doesn't know what an OTP is), or talkative</td></tr>
+    <tr><td>The company's agent</td><td>Friendly · by the book (insists on an OTP) · impatient · won't talk to an AI. And whether they approve or reject the refund in the end.</td></tr>
+    <tr><td>Voices</td><td>ElevenLabs natural voices, or the browser's own (free)</td></tr>
   </table>
-  <p>Also handled: silence (one retry, then it waits for the button), details not understood (says what it understood, asks only for the missing part, never guesses), a blocked microphone (Yes and No buttons still work), no voice installed for a language (speaks English, screen stays in the chosen language), and “stop” at any moment.</p>
-  <div class="foot"><span>Company names are fictional; helplines are simulated inside the app.</span><span>5</span></div>
+  <p>Three separate Claude roles talk to each other: our assistant, the customer and the agent. The agent cannot understand Kannada or Hindi, so the assistant interprets. Claude also writes the complaint letter and the family summary. Without an AI key, a scripted version with three fictional helplines runs instead.</p>
+  <div class="foot"><span>Settings on the left, the conversation in a phone on the right. Helplines are simulated; no real company is called.</span><span>5</span></div>
 </section>
 
 <section class="slide">
@@ -128,13 +132,14 @@
 <section class="slide">
   <p class="kicker">What it depends on</p>
   <h2>Every dependency has a fallback</h2>
-  <table>
+  <table class="dense">
     <tr><th>Dependency</th><th>Used for</th><th>If it gets costly or stops working</th></tr>
-    <tr><td>Browser speech (Web Speech API)</td><td>Hearing and speaking Kannada, Hindi, English in the prototype. Free.</td><td>All speech goes through one module (speech.js), so it can be switched to an Indic provider such as Sarvam (₹30 per hour of speech-to-text, per its published pricing) or Bhashini. If the microphone fails, buttons and a text box still work.</td></tr>
-    <tr><td>Claude (Anthropic), optional</td><td>Understanding free, mixed-language speech.</td><td>The app runs without it: built-in rules for all three languages take over automatically on any error. Each case needs only a few short calls, so cost per case is small.</td></tr>
-    <tr><td>Telephony (next version), e.g. Exotel or Plivo</td><td>Real outbound calls and a phone number the elder can call.</td><td>Per-minute cost, mostly time on hold. Plan: request callbacks where offered, and keep calls short. A second provider can be added behind the same interface.</td></tr>
-    <tr><td>Companies' willingness to talk to an AI</td><td>The call itself.</td><td>The biggest risk. The assistant always says it is an AI; when refused, it connects the person to the human it has already reached, or files a written complaint instead.</td></tr>
-    <tr><td>Regulation (TRAI, DPDP Act)</td><td>Automated calls and personal data.</td><td>TRAI's 2026 rules require automated calls to be declared to the telecom provider; we will declare them. We never handle OTPs, PINs or passwords, and ask consent before each written action.</td></tr>
+    <tr><td>Browser speech (Web Speech API)</td><td>Hearing and speaking Kannada, Hindi, English in the prototype. Free.</td><td>One module handles all speech, so it can switch to an Indic provider such as Sarvam (₹30 per hour of speech-to-text) or Bhashini. If the microphone fails, a text box still works.</td></tr>
+    <tr><td>Claude Sonnet (Anthropic API, or Claude Code)</td><td>Every line of the conversation, the complaint letter and the family summary.</td><td>About 25–35 short calls per conversation, at low effort, with one automatic retry. If no key is set or the service is down, the scripted version with rule-based understanding in all three languages runs instead.</td></tr>
+    <tr><td>ElevenLabs voices</td><td>Natural Kannada, Hindi and English speech, generated for each line.</td><td>Measured: about 0.5 credits per character; a 4-minute Hindi call used about 1,650. Every sentence is cached, and the browser's own voices are a free fallback, chosen per run.</td></tr>
+    <tr><td>Telephony (next version), e.g. Exotel or Plivo</td><td>Real outbound calls and a phone number the elder can call.</td><td>Per-minute cost, mostly time on hold: request callbacks where offered. A second provider can sit behind the same interface.</td></tr>
+    <tr><td>Companies' willingness to talk to an AI</td><td>The call itself.</td><td>The biggest risk. It always says it is an AI; when refused, it puts the person on the line and interprets, or files a written complaint.</td></tr>
+    <tr><td>Regulation (TRAI, DPDP Act)</td><td>Automated calls and personal data.</td><td>TRAI's 2026 rules require automated calls to be declared to the telecom provider; we will. No OTPs or PINs are ever handled; consent before each written action.</td></tr>
   </table>
   <div class="foot"><span>Meri Taraf Se</span><span>8</span></div>
 </section>
@@ -172,6 +177,7 @@
       <li>Always says it is an AI assistant calling on the person's behalf.</li>
       <li>Never asks for, repeats or stores an OTP, PIN or password; a guard replaces any such reply with a hand-over.</li>
       <li>Never guesses an amount, date or company; it asks.</li>
+      <li>Says out loud when it is translating, and never translates a code: the person reads it out themselves.</li>
     </ul>
     <ul>
       <li>Reads the whole problem back and acts only after a clear yes. Anything unclear counts as no.</li>
@@ -179,7 +185,7 @@
       <li>The family sees every step, transcript and draft.</li>
     </ul>
   </div>
-  <p><b>Round 3 plan:</b> real calls to a test helpline through a telephony provider, Indic speech models, an ordinary phone number for feature phones, and two more languages.</p>
+  <p><b>Round 3 plan:</b> real phone calls to a test helpline through a telephony provider, Indic speech models, an ordinary phone number for feature phones, and two more languages.</p>
   <div class="foot"><span>Meri Taraf Se</span><span>10</span></div>
 </section>
 
